@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "boardsAndChips",
-  "publishedAt": "2026-11-17T10:30:00Z",
+  "publishedAt": "2026-12-15T15:00:00Z",
   "items": [
     {
       "id": "tuya-t5-e1",
@@ -1223,8 +1223,8 @@
     {
       "id": "nicemcu-t5-0-96isp",
       "name": {
-        "en": "NiceMCU T5 0.96-inch ISP Board",
-        "zh-CN": "耐思物联 T5 0.96寸屏 ISP 开发板"
+        "en": "NiceMCU T5AI Core Board",
+        "zh-CN": "耐思物联 T5AI 核心板"
       },
       "manufacturer": {
         "en": "NiceMCU",
@@ -1287,6 +1287,40 @@
         "ai",
         "led",
         "development"
+      ]
+    },
+    {
+      "id": "aws-t5ai-ki-board",
+      "name": {
+        "en": "AWS T5AI Ki Board",
+        "zh-CN": "AWS T5AI Ki 开发板"
+      },
+      "manufacturer": {
+        "en": "AWS",
+        "zh-CN": "AWS"
+      },
+      "platformId": "t5ai",
+      "variantId": "t5ai",
+      "summary": {
+        "en": "T5AI_CORE based expansion board (Ki-board v0.3) with an onboard 12-pin FPC SPI LCD, six mechanical keys K1-K6, an EC11 rotary encoder with push button, one WS2812 RGB LED under each key and the encoder (7 LEDs total, P18 power enable).",
+        "zh-CN": "基于 T5AI_CORE 的扩展板（Ki-board v0.3）：板载 12 针 FPC SPI 彩屏、6 个机械按键 K1-K6、带按压的 EC11 旋转编码器、每个按键和编码器都配有一个 WS2812 RGB 灯珠（共 7 颗，P18 电源使能）。"
+      },
+      "image": {
+        "url": "images/aws-t5ai-ki-board/aws-t5ai-ki-board.jpg"
+      },
+      "detailUrl": "boards-and-chips/t5ai/aws-t5ai-ki-board.json",
+      "published": true,
+      "tags": [
+        "wifi",
+        "ble",
+        "ai",
+        "display",
+        "led",
+        "button",
+        "development"
+      ],
+      "sdks": [
+        "tuyaopen"
       ]
     },
     {

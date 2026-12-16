@@ -221,12 +221,15 @@
   },
   "links": {
     "schematic": null,
-    "datasheet": null,
+    "datasheet": {
+      "en": "",
+      "zh-CN": "https://images.tuyacn.com/content-platform/hestia/179731635173f04b4b19b.docx"
+    },
     "productPage": {
       "en": "https://e.tb.cn/h.8cKdRJSGfXbu54V?tk=WVl1gGbz4yY",
       "zh-CN": "https://e.tb.cn/h.8cKdRJSGfXbu54V?tk=WVl1gGbz4yY"
     }
   },
-  "boardSymbol": "NICEMCU_T5_2_8ISP",
+  "boardSymbol": "NICEMCU_T5_2_8IPS",
   "expansionPins": []
 }
