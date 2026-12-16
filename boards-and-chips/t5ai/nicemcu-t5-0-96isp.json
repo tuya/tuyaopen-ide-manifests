@@ -143,14 +143,14 @@
     "schematic": "https://images.tuyacn.com/content-platform/hestia/17949095335fc1133bc8d.pdf",
     "datasheet": {
       "en": "https://developer.tuya.com/docs/iot/T5-E1-Module-Datasheet?id=Kdar6hf0kzmfi",
-      "zh-CN": "https://developer.tuya.com/cn/docs/iot/T5-E1-Module-Datasheet?id=Kdar6hf0kzmfi"
+      "zh-CN": "https://images.tuyacn.com/content-platform/hestia/1797316405769c12438eb.docx"
     },
     "productPage": {
       "en": "https://detail.1688.com/offer/1092448582945.html",
       "zh-CN": "https://detail.1688.com/offer/1092448582945.html"
     }
   },
-  "boardSymbol": "NICEMCU_T5_0_96ISP",
+  "boardSymbol": "NICEMCU_T5_CORE",
   "expansionPins": [
     {
       "gpio": 0,

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "memory": {
+    "flashBytes": 8388608,
+    "psramBytes": 16777216
+  },
+  "peripheralPatterns": {
+    "display": [
+      {
+        "id": "display-spi",
+        "model": "SPI LCD",
+        "name": {
+          "en": "SPI LCD (12-pin FPC)",
+          "zh-CN": "SPI 彩屏（12 针 FPC）"
+        },
+        "interface": "SPI",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "width": 240,
+        "height": 320,
+        "pixelFormat": "RGB565",
+        "backlight": "GPIO",
+        "pins": {
+          "SPI": [
+            {
+              "role": "sck",
+              "gpio": 14
+            },
+            {
+              "role": "mosi",
+              "gpio": 16
+            },
+            {
+              "role": "cs",
+              "gpio": 15
+            },
+            {
+              "role": "dc",
+              "gpio": 17
+            },
+            {
+              "role": "rst",
+              "gpio": 6
+            },
+            {
+              "role": "bl",
+              "gpio": 8
+            },
+            {
+              "role": "te",
+              "gpio": 7
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "Onboard 12-pin FPC LCD. Exact controller model and resolution are not specified in the schematic; BL active high. SPI pins are multiplexed with SDIO, so the SD card cannot be used simultaneously.",
+          "zh-CN": "板载 12 针 FPC 彩屏。原理图未标注具体驱动型号与分辨率；背光高有效。SPI 引脚与 SDIO 复用，不能与 SD 卡同时使用。"
+        }
+      }
+    ],
+    "button": [
+      {
+        "id": "button",
+        "name": {
+          "en": "User Keys K1-K6",
+          "zh-CN": "用户按键 K1-K6"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 24,
+              "name": "K1",
+              "activeLevel": "low"
+            },
+            {
+              "role": "btn",
+              "gpio": 26,
+              "name": "K2",
+              "activeLevel": "low"
+            },
+            {
+              "role": "btn",
+              "gpio": 23,
+              "name": "K3",
+              "activeLevel": "low"
+            },
+            {
+              "role": "btn",
+              "gpio": 32,
+              "name": "K4",
+              "activeLevel": "low"
+            },
+            {
+              "role": "btn",
+              "gpio": 27,
+              "name": "K5",
+              "activeLevel": "low"
+            },
+            {
+              "role": "btn",
+              "gpio": 25,
+              "name": "K6",
+              "activeLevel": "low"
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "Six mechanical keys K1-K6, active low with 10k pull-ups.",
+          "zh-CN": "6 个机械按键 K1-K6，低有效，10k 上拉。"
+        }
+      }
+    ],
+    "led": [
+      {
+        "id": "led-pixel",
+        "name": {
+          "en": "WS2812 RGB LEDs (per-key & encoder)",
+          "zh-CN": "WS2812 RGB 灯珠（按键/编码器）"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "din",
+              "gpio": 4
+            },
+            {
+              "role": "pwr_en",
+              "gpio": 18,
+              "activeLevel": "high"
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "One XL-3528RGBW-2812B WS2812 LED under each of the six keys and the rotary encoder (7 LEDs total). LED_PWR_EN (P18) high powers the LEDs and U2 via VDD_LED.",
+          "zh-CN": "6 个按键和旋转编码器下方各有一颗 XL-3528RGBW-2812B WS2812 灯珠（共 7 颗）。LED_PWR_EN（P18）拉高时通过 VDD_LED 给灯珠和 U2 供电。"
+        }
+      }
+    ],
+    "encoder": [
+      {
+        "id": "encoder",
+        "name": {
+          "en": "EC11 Rotary Encoder",
+          "zh-CN": "EC11 旋转编码器"
+        },
+        "count": 1,
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "a",
+              "gpio": 20
+            },
+            {
+              "role": "b",
+              "gpio": 21
+            },
+            {
+              "role": "push",
+              "gpio": 22,
+              "activeLevel": "low"
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "EC1106S rotary encoder (lemon-slice cap), A=P20, B=P21, push=P22 active low. 10k pull-ups and 10nF debounce caps on A/B.",
+          "zh-CN": "EC1106S 旋转编码器（柠檬片帽），A=P20，B=P21，按压=P22 低有效。A/B 带 10k 上拉与 10nF 消抖电容。"
+        }
+      }
+    ]
+  },
+  "links": {
+    "schematic": "https://images.tuyacn.com/content-platform/hestia/179731645378b400c3dd9.pdf"
+  },
+  "boardSymbol": "AWS_T5AI_KI_BOARD",
+  "expansionPins": []
+}
