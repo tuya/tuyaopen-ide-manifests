@@ -183,7 +183,11 @@
     ]
   },
   "links": {
-    "schematic": "https://images.tuyacn.com/content-platform/hestia/179731645378b400c3dd9.pdf"
+    "schematic": "https://images.tuyacn.com/content-platform/hestia/179731645378b400c3dd9.pdf",
+    "productPage": {
+      "en": "https://www.amazon.com/T5AI-Core-Development-Bluetooth-Cortex-M33-Prototyping/dp/B0G25MH2NF",
+      "zh-CN": "https://item.taobao.com/item.htm?id=978338733205&skuId=6099573727303&spm=a1z10.5-c-s.w4002-24402091062.12.27525cb0xGDZuY"
+    }
   },
   "boardSymbol": "AWS_T5AI_KI_BOARD",
   "expansionPins": []

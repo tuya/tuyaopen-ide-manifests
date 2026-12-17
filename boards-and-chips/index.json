@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "boardsAndChips",
-  "publishedAt": "2026-12-15T15:00:00Z",
+  "publishedAt": "2026-12-17T08:20:00Z",
   "items": [
     {
       "id": "tuya-t5-e1",
@@ -1292,8 +1292,8 @@
     {
       "id": "aws-t5ai-ki-board",
       "name": {
-        "en": "AWS T5AI Ki Board",
-        "zh-CN": "AWS T5AI Ki 开发板"
+        "en": "AWS T5AI Ki-board",
+        "zh-CN": "AWS T5AI Ki-board 开发板"
       },
       "manufacturer": {
         "en": "AWS",
