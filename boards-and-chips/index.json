@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "boardsAndChips",
-  "publishedAt": "2026-12-17T08:20:00Z",
+  "publishedAt": "2026-12-18T12:45:00Z",
   "items": [
     {
       "id": "tuya-t5-e1",
@@ -1097,34 +1097,6 @@
       ]
     },
     {
-      "id": "rdk-x5",
-      "name": {
-        "en": "DP-X5 SOM",
-        "zh-CN": "DP-X5 SOM"
-      },
-      "manufacturer": "狄拍",
-      "platformId": "linux",
-      "variantId": "linux",
-      "chip": "X5",
-      "summary": {
-        "en": "Dipa DP-X5 SOM compute module based on the D-Robotics X5 (Sunrise 5) SoC (8-core Cortex-A55 @1.5GHz, 10 TOPS BPU), 4GB/8GB LPDDR4 and 32GB/64GB eMMC options, Wi-Fi 6 and Bluetooth 5.4. Requires a carrier board; designed for robotics and industrial vision.",
-        "zh-CN": "狄拍 DP-X5 SOM 核心板采用地瓜 X5（Sunrise 5）芯片，配备八核 Cortex-A55 @1.5GHz CPU 与 10 TOPS BPU，可选 4GB/8GB LPDDR4 内存及 32GB/64GB eMMC 存储，集成 Wi-Fi 6 与蓝牙 5.4。需搭配载板使用，面向机器人、工业视觉等端侧计算应用。"
-      },
-      "tags": [
-        "linux",
-        "ubuntu",
-        "som"
-      ],
-      "image": {
-        "url": "images/rdk-x5/rdk-x5.jpg"
-      },
-      "detailUrl": "boards-and-chips/linux/rdk-x5.json",
-      "published": true,
-      "sdks": [
-        "tuyaopen"
-      ]
-    },
-    {
       "id": "rdk-x5-board",
       "name": {
         "en": "RDK X5",
@@ -1150,6 +1122,34 @@
         "url": "images/rdk-x5-board/rdk-x5-board.jpg"
       },
       "detailUrl": "boards-and-chips/linux/rdk-x5-board.json",
+      "published": true,
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "rdk-x5",
+      "name": {
+        "en": "DP-X5 SOM",
+        "zh-CN": "DP-X5 SOM"
+      },
+      "manufacturer": "狄拍",
+      "platformId": "linux",
+      "variantId": "linux",
+      "chip": "X5",
+      "summary": {
+        "en": "Dipa DP-X5 SOM compute module based on the D-Robotics X5 (Sunrise 5) SoC (8-core Cortex-A55 @1.5GHz, 10 TOPS BPU), 4GB/8GB LPDDR4 and 32GB/64GB eMMC options, Wi-Fi 6 and Bluetooth 5.4. Requires a carrier board; designed for robotics and industrial vision.",
+        "zh-CN": "狄拍 DP-X5 SOM 核心板采用地瓜 X5（Sunrise 5）芯片，配备八核 Cortex-A55 @1.5GHz CPU 与 10 TOPS BPU，可选 4GB/8GB LPDDR4 内存及 32GB/64GB eMMC 存储，集成 Wi-Fi 6 与蓝牙 5.4。需搭配载板使用，面向机器人、工业视觉等端侧计算应用。"
+      },
+      "tags": [
+        "linux",
+        "ubuntu",
+        "som"
+      ],
+      "image": {
+        "url": "images/rdk-x5/rdk-x5.jpg"
+      },
+      "detailUrl": "boards-and-chips/linux/rdk-x5.json",
       "published": true,
       "sdks": [
         "tuyaopen"
