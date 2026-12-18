@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "demos",
-  "publishedAt": "2026-11-13T02:08:56Z",
+  "publishedAt": "2026-12-18T11:00:00Z",
   "items": [
     {
       "id": "ble-ble-central",
@@ -2676,6 +2676,40 @@
         "url": "images/tuya-virtuamate/banner.png"
       },
       "detailUrl": "demos/external-repo/tuya-virtuamate.json",
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "rdk-x5-chatbot",
+      "type": "app",
+      "name": {
+        "en": "RDK X5 Voice Chatbot",
+        "zh-CN": "RDK X5 语音聊天机器人"
+      },
+      "summary": {
+        "en": "Talk through USB audio and follow the conversation on a 1024 × 600 display. Press S to start.",
+        "zh-CN": "使用 USB 摄像头的麦克风和扬声器对话，在 1024 × 600 屏幕上查看对话。按 S 键开始。"
+      },
+      "tags": [
+        "ai",
+        "tuya_cloud"
+      ],
+      "boards": [
+        "rdk-x5-board"
+      ],
+      "compatibilityType": "board-specific",
+      "source": {
+        "kind": "external-repo",
+        "repo": "https://github.com/jianning773/rdk-x5-chatbot",
+        "ref": "v0.1.0",
+        "subpath": "."
+      },
+      "publish": true,
+      "image": {
+        "url": "images/rdk-x5-chatbot/rdk-x5-chatbot.jpg"
+      },
+      "detailUrl": "demos/external-repo/rdk-x5-chatbot.json",
       "sdks": [
         "tuyaopen"
       ]
