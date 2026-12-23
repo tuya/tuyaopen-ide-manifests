@@ -1,0 +1,27 @@
+{
+  "id": "m5stack-sticks3-hardware",
+  "source": "https://github.com/tuya/TuyaOpen/tree/master/boards/ESP32/M5STACK_STICKS3/example",
+  "configs": [
+    {
+      "board": "m5stack-sticks3",
+      "options": [
+        {
+          "file": "M5STACK_STICKS3.config",
+          "name": {
+            "en": "M5Stack StickS3",
+            "zh-CN": "M5Stack StickS3"
+          },
+          "peripherals": [
+            "display",
+            "button",
+            "button-2",
+            "audio",
+            "imu",
+            "ir",
+            "power"
+          ]
+        }
+      ]
+    }
+  ]
+}

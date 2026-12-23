@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "demos",
-  "publishedAt": "2026-12-18T11:00:00Z",
+  "publishedAt": "2026-12-23T01:43:12Z",
   "items": [
     {
       "id": "ble-ble-central",
@@ -306,7 +306,8 @@
         "waveshare-esp32p4c6-touch-lcd-4-3",
         "waveshare-esp32s3-touch-amoled-1-8",
         "zectrix-t5ai-note-4",
-        "espressif-esp32s31-korvo-1"
+        "espressif-esp32s31-korvo-1",
+        "atk-t5ai-mini-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/graphics-lvgl-demo.json",
@@ -347,7 +348,8 @@
         "waveshare-esp32p4c6-touch-lcd-4-3",
         "waveshare-esp32s3-touch-amoled-1-8",
         "waveshare-t5ai-touch-amoled-175",
-        "zectrix-t5ai-note-4"
+        "zectrix-t5ai-note-4",
+        "atk-t5ai-mini-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/graphics-lvgl-gif.json",
@@ -382,7 +384,8 @@
       "boards": [
         "tuya-t5ai-board",
         "tuya-t5ai-pocket",
-        "zectrix-t5ai-note-4"
+        "zectrix-t5ai-note-4",
+        "atk-t5ai-mini-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/graphics-lvgl-label.json",
@@ -886,7 +889,8 @@
         "atk-dnesp32s3",
         "tuya-t5ai-board",
         "tuya-t5ai-pocket",
-        "espressif-esp32s31-korvo-1"
+        "espressif-esp32s31-korvo-1",
+        "atk-t5ai-mini-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/peripherals-camera-output-display.json",
@@ -961,7 +965,8 @@
         "waveshare-esp32p4c6-touch-lcd-4-3",
         "waveshare-esp32s3-touch-amoled-1-8",
         "waveshare-t5ai-touch-amoled-175",
-        "espressif-esp32s31-korvo-1"
+        "espressif-esp32s31-korvo-1",
+        "atk-t5ai-mini-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/peripherals-display-fill-color.json",
@@ -1002,7 +1007,8 @@
         "waveshare-esp32s3-touch-amoled-1-8",
         "waveshare-t5ai-touch-amoled-175",
         "zectrix-t5ai-note-4",
-        "espressif-esp32s31-korvo-1"
+        "espressif-esp32s31-korvo-1",
+        "atk-t5ai-mini-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/peripherals-display-picture.json",
@@ -2076,7 +2082,8 @@
         "seeed-xiao-esp32s3-sense",
         "espressif-esp32s31-korvo-1",
         "jieli-ac79-devkitboard",
-        "jieli-ac792n-develop-board"
+        "jieli-ac792n-develop-board",
+        "atk-t5ai-mini-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/app/tuya-ai-your-chat-bot.json",
@@ -2623,7 +2630,8 @@
         "esp32s3-bread-compact-wifi",
         "raspberrypi",
         "dshanpi-a1",
-        "waveshare-t5ai-touch-amoled-175"
+        "waveshare-t5ai-touch-amoled-175",
+        "atk-t5ai-mini-board"
       ],
       "compatibilityType": "board-specific",
       "source": {
@@ -2710,6 +2718,135 @@
         "url": "images/rdk-x5-chatbot/rdk-x5-chatbot.jpg"
       },
       "detailUrl": "demos/external-repo/rdk-x5-chatbot.json",
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "m5stack-sticks3-hardware",
+      "type": "example",
+      "name": {
+        "en": "StickS3 Hardware Bring-up",
+        "zh-CN": "StickS3 硬件联调"
+      },
+      "summary": {
+        "en": "Exercise the display, buttons, audio, IMU, infrared and power controller.",
+        "zh-CN": "联调显示、按键、音频、IMU、红外和电源管理。"
+      },
+      "tags": [
+        "hardware",
+        "display",
+        "audio",
+        "imu"
+      ],
+      "boards": [
+        "m5stack-sticks3"
+      ],
+      "compatibilityType": "board-specific",
+      "detailUrl": "demos/example/m5stack-sticks3-hardware.json",
+      "publish": true,
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "xteink-x4-lvgl",
+      "type": "example",
+      "name": {
+        "en": "XTEINK X4 LVGL",
+        "zh-CN": "XTEINK X4 LVGL 示例"
+      },
+      "summary": {
+        "en": "LVGL e-paper UI with key input, battery and microSD status.",
+        "zh-CN": "使用 LVGL 显示电子纸界面、按键输入、电池和 microSD 状态。"
+      },
+      "tags": [
+        "display",
+        "e-paper",
+        "lvgl"
+      ],
+      "boards": [
+        "xteink-x4"
+      ],
+      "compatibilityType": "board-specific",
+      "detailUrl": "demos/example/xteink-x4-lvgl.json",
+      "publish": true,
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "xteink-x4-pro-lvgl",
+      "type": "example",
+      "name": {
+        "en": "XTEINK X4 Pro LVGL",
+        "zh-CN": "XTEINK X4 Pro LVGL 示例"
+      },
+      "summary": {
+        "en": "LVGL e-paper UI with touchscreen, key controls, frontlight, battery and microSD status.",
+        "zh-CN": "使用 LVGL 显示电子纸界面，演示触摸、按键、前光、电池和 microSD。"
+      },
+      "tags": [
+        "display",
+        "e-paper",
+        "lvgl"
+      ],
+      "boards": [
+        "xteink-x4-pro"
+      ],
+      "compatibilityType": "board-specific",
+      "detailUrl": "demos/example/xteink-x4-pro-lvgl.json",
+      "publish": true,
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "peripherals-power-basic",
+      "type": "example",
+      "name": {
+        "en": "Power Monitoring",
+        "zh-CN": "电源监测"
+      },
+      "summary": {
+        "en": "Report battery level, voltage and charging state with the power component.",
+        "zh-CN": "用电源组件读取电量、电压及充电状态。"
+      },
+      "tags": [
+        "power",
+        "peripheral"
+      ],
+      "boards": [
+        "m5stack-sticks3"
+      ],
+      "compatibilityType": "board-specific",
+      "detailUrl": "demos/example/peripherals-power-basic.json",
+      "publish": true,
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "peripherals-power-selftest",
+      "type": "example",
+      "name": {
+        "en": "Power Self-test",
+        "zh-CN": "电源自检"
+      },
+      "summary": {
+        "en": "Check battery, charger events and power domains with serial and on-screen feedback.",
+        "zh-CN": "自检电池、充电事件和电源域，通过串口和屏幕显示结果。"
+      },
+      "tags": [
+        "power",
+        "peripheral"
+      ],
+      "boards": [
+        "m5stack-sticks3"
+      ],
+      "compatibilityType": "board-specific",
+      "detailUrl": "demos/example/peripherals-power-selftest.json",
+      "publish": true,
       "sdks": [
         "tuyaopen"
       ]

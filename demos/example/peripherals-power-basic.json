@@ -1,0 +1,21 @@
+{
+  "id": "peripherals-power-basic",
+  "source": "https://github.com/tuya/TuyaOpen/tree/master/examples/peripherals/power/basic",
+  "configs": [
+    {
+      "board": "m5stack-sticks3",
+      "options": [
+        {
+          "file": "M5STACK_STICKS3.config",
+          "name": {
+            "en": "M5Stack StickS3",
+            "zh-CN": "M5Stack StickS3"
+          },
+          "peripherals": [
+            "power"
+          ]
+        }
+      ]
+    }
+  ]
+}

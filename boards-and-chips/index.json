@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "boardsAndChips",
-  "publishedAt": "2026-12-18T12:45:00Z",
+  "publishedAt": "2026-12-23T01:43:12Z",
   "items": [
     {
       "id": "tuya-t5-e1",
@@ -2339,6 +2339,154 @@
       ],
       "chipDetailUrl": "platforms/jieli/wl83.json",
       "chipVariantId": "wl83"
+    },
+    {
+      "id": "m5stack-sticks3",
+      "name": {
+        "en": "M5Stack StickS3",
+        "zh-CN": "M5Stack StickS3"
+      },
+      "manufacturer": {
+        "en": "M5Stack",
+        "zh-CN": "M5Stack"
+      },
+      "platformId": "esp32",
+      "variantId": "esp32s3",
+      "summary": {
+        "en": "ESP32-S3 handheld kit with a 1.14-inch SPI LCD, ES8311 audio, BMI270 IMU, IR and M5PM1 power management.",
+        "zh-CN": "ESP32-S3 手持开发套件，配有 1.14 英寸 SPI LCD、ES8311 音频、BMI270 IMU、红外和 M5PM1 电源管理。"
+      },
+      "image": {
+        "url": "images/m5stack-sticks3/m5stack-sticks3.jpg",
+        "width": 1200,
+        "height": 1200,
+        "alt": {
+          "en": "M5Stack StickS3",
+          "zh-CN": "M5Stack StickS3"
+        }
+      },
+      "detailUrl": "boards-and-chips/esp32/m5stack-sticks3.json",
+      "published": true,
+      "tags": [
+        "display",
+        "audio",
+        "imu",
+        "ir",
+        "power"
+      ],
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "xteink-x4",
+      "name": {
+        "en": "XTEINK X4 (original)",
+        "zh-CN": "XTEINK X4 初代"
+      },
+      "manufacturer": {
+        "en": "XTEINK",
+        "zh-CN": "阅星曈"
+      },
+      "platformId": "esp32",
+      "variantId": "esp32c3",
+      "summary": {
+        "en": "Original ESP32-C3 reader with an 800 × 480 e-paper panel, shared-SPI microSD and ADC-ladder keys.",
+        "zh-CN": "初代 ESP32-C3 阅读器，配备 800 × 480 电子纸、共用 SPI 的 microSD 和 ADC 电阻梯形按键。"
+      },
+      "image": {
+        "url": "images/xteink-x4/xteink-x4.jpg",
+        "width": 900,
+        "height": 900,
+        "alt": {
+          "en": "XTEINK X4 (original)",
+          "zh-CN": "XTEINK X4 初代"
+        }
+      },
+      "detailUrl": "boards-and-chips/esp32/xteink-x4.json",
+      "published": true,
+      "tags": [
+        "e-paper",
+        "storage",
+        "button"
+      ],
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "xteink-x4-pro",
+      "name": {
+        "en": "XTEINK X4 Pro",
+        "zh-CN": "XTEINK X4 Pro"
+      },
+      "manufacturer": {
+        "en": "XTEINK",
+        "zh-CN": "阅星曈"
+      },
+      "platformId": "esp32",
+      "variantId": "esp32s3",
+      "summary": {
+        "en": "ESP32-S3 e-paper reader with GT911 touch, dual-channel PWM frontlight, CW2017 fuel gauge and native SDMMC.",
+        "zh-CN": "ESP32-S3 电子纸阅读器，配备 GT911 触摸、冷暖双路 PWM 前光、CW2017 电量计和原生 SDMMC。"
+      },
+      "image": {
+        "url": "images/xteink-x4-pro/xteink-x4-pro.jpg",
+        "width": 900,
+        "height": 900,
+        "alt": {
+          "en": "XTEINK X4 Pro",
+          "zh-CN": "XTEINK X4 Pro"
+        }
+      },
+      "detailUrl": "boards-and-chips/esp32/xteink-x4-pro.json",
+      "published": true,
+      "tags": [
+        "e-paper",
+        "touch",
+        "storage",
+        "power"
+      ],
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "atk-t5ai-mini-board",
+      "name": {
+        "en": "ALIENTEK DNT5M (ATK T5AI Mini)",
+        "zh-CN": "正点原子 DNT5M（ATK T5AI Mini）"
+      },
+      "manufacturer": {
+        "en": "ALIENTEK",
+        "zh-CN": "正点原子"
+      },
+      "platformId": "t5ai",
+      "variantId": "t5ai",
+      "summary": {
+        "en": "Tuya T5-E1 development board with mono audio and connectors for SPI/RGB LCD modules, touch and a DVP camera.",
+        "zh-CN": "基于涂鸦 T5-E1 的开发板，带单声道音频，支持外接 SPI/RGB LCD、触摸和 DVP 摄像头。"
+      },
+      "image": {
+        "url": "images/atk-t5ai-mini-board/atk-t5ai-mini-board.png",
+        "width": 500,
+        "height": 350,
+        "alt": {
+          "en": "ALIENTEK DNT5M (ATK T5AI Mini)",
+          "zh-CN": "正点原子 DNT5M（ATK T5AI Mini）"
+        }
+      },
+      "detailUrl": "boards-and-chips/t5ai/atk-t5ai-mini-board.json",
+      "published": true,
+      "tags": [
+        "ai",
+        "audio",
+        "display",
+        "camera"
+      ],
+      "sdks": [
+        "tuyaopen"
+      ]
     }
   ]
 }

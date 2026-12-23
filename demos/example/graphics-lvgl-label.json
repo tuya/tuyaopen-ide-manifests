@@ -52,6 +52,21 @@
           }
         }
       ]
+    },
+    {
+      "board": "atk-t5ai-mini-board",
+      "options": [
+        {
+          "file": "ATK_T5AI_MINI_BOARD.config",
+          "name": {
+            "en": "MD0240 SPI LCD",
+            "zh-CN": "MD0240 SPI 屏"
+          },
+          "peripherals": [
+            "lcd-md0240-spi"
+          ]
+        }
+      ]
     }
   ],
   "drivers": [

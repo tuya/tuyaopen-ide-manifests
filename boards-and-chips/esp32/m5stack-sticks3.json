@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "boardSymbol": "M5STACK_STICKS3",
+  "memory": {
+    "flashBytes": 8388608,
+    "psramBytes": 8388608
+  },
+  "peripheralPatterns": {
+    "display": [
+      {
+        "id": "display",
+        "name": {
+          "en": "1.14-inch LCD",
+          "zh-CN": "1.14 英寸 LCD"
+        },
+        "interface": "SPI",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "SPI": [
+            {
+              "role": "sck",
+              "gpio": 40
+            },
+            {
+              "role": "mosi",
+              "gpio": 39
+            },
+            {
+              "role": "cs",
+              "gpio": 41
+            },
+            {
+              "role": "dc",
+              "gpio": 45
+            },
+            {
+              "role": "rst",
+              "gpio": 21
+            },
+            {
+              "role": "bl",
+              "gpio": 38
+            }
+          ]
+        },
+        "model": "ST7789P3",
+        "width": 135,
+        "height": 240,
+        "pixelFormat": "RGB565",
+        "backlight": "GPIO",
+        "note": {
+          "en": "BSP panel offsets are X=52 and Y=40, with inversion enabled.",
+          "zh-CN": "BSP 面板偏移为 X=52、Y=40，并开启反相。"
+        }
+      }
+    ],
+    "audio": [
+      {
+        "id": "audio",
+        "name": {
+          "en": "Microphone and speaker",
+          "zh-CN": "麦克风和扬声器"
+        },
+        "interface": "I2S",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2S": [
+            {
+              "role": "mclk",
+              "gpio": 18
+            },
+            {
+              "role": "bck",
+              "gpio": 17
+            },
+            {
+              "role": "ws",
+              "gpio": 15
+            },
+            {
+              "role": "din",
+              "gpio": 16
+            },
+            {
+              "role": "dout",
+              "gpio": 14
+            }
+          ]
+        },
+        "model": "ES8311",
+        "note": {
+          "en": "Codec control is on internal I2C1 (SCL 48/SDA 47, 7-bit address 0x18). BSP uses 16 kHz input/output. The amp enable is on M5PM1 PYG3.",
+          "zh-CN": "编解码器经内部 I2C1 控制（SCL 48、SDA 47，7 位地址 0x18）。BSP 收发均为 16 kHz，功放使能脚在 M5PM1 PYG3。"
+        }
+      }
+    ],
+    "imu": [
+      {
+        "id": "imu",
+        "name": {
+          "en": "6-axis IMU",
+          "zh-CN": "六轴惯性传感器"
+        },
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 48
+            },
+            {
+              "role": "sda",
+              "gpio": 47
+            }
+          ]
+        },
+        "model": "BMI270",
+        "axes": 6,
+        "address": 104,
+        "note": {
+          "en": "BSP can probe both 0x68 and 0x69 on the internal I2C bus.",
+          "zh-CN": "BSP 可在内部 I2C 总线上探测 0x68 和 0x69。"
+        }
+      }
+    ],
+    "button": [
+      {
+        "id": "button",
+        "name": {
+          "en": "Button A",
+          "zh-CN": "A 键"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 11,
+              "activeLevel": "low"
+            }
+          ]
+        }
+      },
+      {
+        "id": "button-2",
+        "name": {
+          "en": "Button B",
+          "zh-CN": "B 键"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 12,
+              "activeLevel": "low"
+            }
+          ]
+        }
+      }
+    ],
+    "ir": [
+      {
+        "id": "ir",
+        "name": {
+          "en": "Infrared transceiver",
+          "zh-CN": "红外收发"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "tx",
+              "gpio": 46
+            },
+            {
+              "role": "rx",
+              "gpio": 42
+            }
+          ]
+        },
+        "note": {
+          "en": "The BSP configures GPIO for the bring-up loopback. Protocol decoding needs ESP32 RMT; the manufacturer specifies switching off the amplifier during IR reception.",
+          "zh-CN": "BSP 用 GPIO 做硬件回环检查。协议解码需要 ESP32 RMT，厂商要求接收红外时关闭功放。"
+        }
+      }
+    ],
+    "power": [
+      {
+        "id": "power",
+        "name": {
+          "en": "M5PM1 power management",
+          "zh-CN": "M5PM1 电源管理"
+        },
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 48
+            },
+            {
+              "role": "sda",
+              "gpio": 47
+            }
+          ]
+        },
+        "model": "M5PM1",
+        "address": 110,
+        "note": {
+          "en": "PYG2 powers the LCD backlight, microphone and speaker rail. PYG3 enables the speaker amplifier. The IMU needs LDO3V3. The Grove/Hat 5 V output can be disabled with BOARD_M5STACK_STICKS3_EXT_5V_OUTPUT when externally powered.",
+          "zh-CN": "PYG2 为 LCD 背光、麦克风和扬声器供电，PYG3 使能功放。IMU 依赖 LDO3V3。Grove/Hat 外部供电时可关闭 BOARD_M5STACK_STICKS3_EXT_5V_OUTPUT。"
+        }
+      }
+    ]
+  },
+  "links": {
+    "datasheet": "https://docs.m5stack.com/en/core/StickS3",
+    "productPage": "https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit",
+    "imageSource": "https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1207/K150_Stick_S3_PRJ_V0.6_20251111_2025_11_17_16_10_24.pdf"
+  },
+  "source": {
+    "repo": "https://github.com/tuya/TuyaOpen/tree/master/boards/ESP32/M5STACK_STICKS3"
+  },
+  "expansionPins": [
+    {
+      "gpio": 1,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 2,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 3,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 4,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 5,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 6,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 7,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 8,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 9,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 10,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 43,
+      "functions": [
+        "GPIO"
+      ]
+    },
+    {
+      "gpio": 44,
+      "functions": [
+        "GPIO"
+      ]
+    }
+  ],
+  "expansionConnectors": [
+    {
+      "id": "grove-port-a",
+      "name": {
+        "en": "Grove Port A",
+        "zh-CN": "Grove Port A"
+      },
+      "note": {
+        "en": "HY2.0-4P: black GND, red 5 V, yellow GPIO9, white GPIO10. Disable EXT_5V output before supplying external 5 V through this socket.",
+        "zh-CN": "HY2.0-4P：黑线 GND、红线 5 V、黄线 GPIO9、白线 GPIO10。从此接口外部供电前先关闭 EXT_5V 输出。"
+      },
+      "provides": [
+        {
+          "deviceClass": "gpio",
+          "interface": "GPIO",
+          "pins": {
+            "GPIO": [
+              {
+                "role": "yellow",
+                "gpio": 9
+              },
+              {
+                "role": "white",
+                "gpio": 10
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "xteink-x4-pro-lvgl",
+  "source": "https://github.com/tuya/TuyaOpen/tree/master/boards/ESP32/XTEINK_X4_PRO/example/lvgl_demo",
+  "configs": [
+    {
+      "board": "xteink-x4-pro",
+      "options": [
+        {
+          "file": "XTEINK_X4_PRO.config",
+          "name": {
+            "en": "XTEINK X4 Pro",
+            "zh-CN": "XTEINK X4 Pro"
+          },
+          "peripherals": [
+            "display",
+            "touchpad",
+            "frontlight",
+            "left-key",
+            "right-key",
+            "power-key",
+            "power",
+            "sd-card"
+          ]
+        }
+      ]
+    }
+  ]
+}
