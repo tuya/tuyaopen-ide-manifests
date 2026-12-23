@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "demos",
-  "publishedAt": "2026-12-23T09:44:58Z",
+  "publishedAt": "2026-12-23T01:43:12Z",
   "items": [
     {
       "id": "ble-ble-central",
@@ -2744,34 +2744,6 @@
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/m5stack-sticks3-hardware.json",
-      "publish": true,
-      "sdks": [
-        "tuyaopen"
-      ]
-    },
-    {
-      "id": "m5stack-stackchan-selftest",
-      "type": "example",
-      "name": {
-        "en": "StackChan Hardware Self-Test",
-        "zh-CN": "StackChan 硬件自检"
-      },
-      "summary": {
-        "en": "Run 20 checks on the complete robot. Both axes move briefly on boot. Requires the StackChan BSP and quad PSRAM.",
-        "zh-CN": "整机 20 项自检，启动时双轴会小幅转动。需使用 StackChan BSP 和四线 PSRAM 配置。"
-      },
-      "tags": [
-        "hardware",
-        "display",
-        "audio",
-        "camera",
-        "imu"
-      ],
-      "boards": [
-        "m5stack-stackchan"
-      ],
-      "compatibilityType": "board-specific",
-      "detailUrl": "demos/example/m5stack-stackchan-selftest.json",
       "publish": true,
       "sdks": [
         "tuyaopen"
