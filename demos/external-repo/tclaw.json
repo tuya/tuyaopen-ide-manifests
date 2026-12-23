@@ -21,7 +21,8 @@
     "esp32s3-bread-compact-wifi",
     "raspberrypi",
     "dshanpi-a1",
-    "waveshare-t5ai-touch-amoled-175"
+    "waveshare-t5ai-touch-amoled-175",
+    "atk-t5ai-mini-board"
   ],
   "detailUrl": "demos/external-repo/tclaw.json",
   "source": {
@@ -102,6 +103,25 @@
             "en": "Waveshare T5AI Touch AMOLED 1.75\"",
             "zh-CN": "微雪 T5AI 1.75 寸触摸 AMOLED"
           }
+        }
+      ]
+    },
+    {
+      "board": "atk-t5ai-mini-board",
+      "options": [
+        {
+          "file": "config/ATK_T5AI_MINI_BOARD_2.4LCD_CAMERA.config",
+          "name": {
+            "en": "MD0240 + OV2640",
+            "zh-CN": "MD0240 + OV2640 摄像头"
+          },
+          "peripherals": [
+            "audio",
+            "button",
+            "led",
+            "lcd-md0240-spi",
+            "camera-ov2640"
+          ]
         }
       ]
     }

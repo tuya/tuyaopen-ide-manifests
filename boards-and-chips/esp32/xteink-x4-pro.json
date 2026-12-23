@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "boardSymbol": "XTEINK_X4_PRO",
+  "memory": {
+    "flashBytes": 16777216,
+    "psramBytes": 8388608
+  },
+  "peripheralPatterns": {
+    "display": [
+      {
+        "id": "display",
+        "name": {
+          "en": "4.3-inch e-paper",
+          "zh-CN": "4.3 英寸电子纸"
+        },
+        "interface": "SPI",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "SPI": [
+            {
+              "role": "sck",
+              "gpio": 12
+            },
+            {
+              "role": "mosi",
+              "gpio": 11
+            },
+            {
+              "role": "cs",
+              "gpio": 13
+            },
+            {
+              "role": "dc",
+              "gpio": 18
+            },
+            {
+              "role": "rst",
+              "gpio": 14
+            },
+            {
+              "role": "busy",
+              "gpio": 6
+            }
+          ]
+        },
+        "model": "SSD1677",
+        "width": 800,
+        "height": 480,
+        "spiClockHz": 20000000,
+        "note": {
+          "en": "SSD1677 or UC8179 depending on the batch. Use the BSP EPD driver; BUSY is polled active high.",
+          "zh-CN": "不同批次使用 SSD1677 或 UC8179。通过 BSP 的 EPD 驱动刷新，BUSY 为高电平有效、轮询读取。"
+        }
+      }
+    ],
+    "touchpad": [
+      {
+        "id": "touchpad",
+        "name": {
+          "en": "Touch and capacitive Home key",
+          "zh-CN": "触摸屏和电容 Home 键"
+        },
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 38
+            },
+            {
+              "role": "sda",
+              "gpio": 39
+            },
+            {
+              "role": "int",
+              "gpio": 10
+            },
+            {
+              "role": "rst",
+              "gpio": 4
+            },
+            {
+              "role": "power",
+              "gpio": 2,
+              "activeLevel": "low"
+            }
+          ]
+        },
+        "model": "GT911",
+        "address": 93,
+        "note": {
+          "en": "I2C0 at 400 kHz. Address fallback 0x14. BSP polls the INT pin and adjusts portrait touch coordinates.",
+          "zh-CN": "I2C0 使用 400 kHz，备用地址 0x14。BSP 轮询 INT，并对竖装触摸屏做坐标转换。"
+        }
+      }
+    ],
+    "frontlight": [
+      {
+        "id": "frontlight",
+        "name": {
+          "en": "Warm/cool frontlight",
+          "zh-CN": "冷暖双色前光"
+        },
+        "interface": "PWM",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "PWM": [
+            {
+              "role": "cool",
+              "gpio": 8
+            },
+            {
+              "role": "warm",
+              "gpio": 9
+            }
+          ]
+        },
+        "note": {
+          "en": "Both outputs use 10 kHz active-high PWM. Mix duty cycles to set color temperature.",
+          "zh-CN": "两路均为 10 kHz、高电平有效 PWM，以占空比分配调色温。"
+        }
+      }
+    ],
+    "button": [
+      {
+        "id": "left-key",
+        "name": {
+          "en": "Left key",
+          "zh-CN": "左键"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 0,
+              "activeLevel": "low"
+            }
+          ]
+        }
+      },
+      {
+        "id": "right-key",
+        "name": {
+          "en": "Right key",
+          "zh-CN": "右键"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 7,
+              "activeLevel": "low"
+            }
+          ]
+        }
+      },
+      {
+        "id": "power-key",
+        "name": {
+          "en": "Power key",
+          "zh-CN": "电源键"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 3,
+              "activeLevel": "low"
+            }
+          ]
+        }
+      }
+    ],
+    "power": [
+      {
+        "id": "power",
+        "name": {
+          "en": "Battery fuel gauge",
+          "zh-CN": "电池电量计"
+        },
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 38
+            },
+            {
+              "role": "sda",
+              "gpio": 39
+            }
+          ]
+        },
+        "model": "CW2017",
+        "address": 99,
+        "note": {
+          "en": "Shared I2C0 with GT911. Initialize the BATINFO profile using the BSP. Raise master peripheral rail GPIO1 before initializing devices.",
+          "zh-CN": "与 GT911 共用 I2C0。用 BSP 初始化 BATINFO 电池配置，初始化外设前先拉高 GPIO1 主外设电源。"
+        }
+      }
+    ],
+    "sd-card": [
+      {
+        "id": "sd-card",
+        "name": {
+          "en": "microSD",
+          "zh-CN": "microSD 卡"
+        },
+        "interface": "SDIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "SDIO": [
+            {
+              "role": "clk",
+              "gpio": 41
+            },
+            {
+              "role": "cmd",
+              "gpio": 42
+            },
+            {
+              "role": "d0",
+              "gpio": 40
+            },
+            {
+              "role": "power",
+              "gpio": 5,
+              "activeLevel": "low"
+            }
+          ]
+        },
+        "note": {
+          "en": "Native 1-bit SDMMC via the BSP, mounted at /sdcard. Keep the active-low card rail enabled after mounting.",
+          "zh-CN": "由 BSP 用原生 1 位 SDMMC 挂载至 /sdcard。挂载后保持低电平有效的卡电源开启。"
+        }
+      }
+    ]
+  },
+  "links": {
+    "datasheet": "https://www.xteink.com/en-mx/blogs/product/x4-pro-faq-specs-support",
+    "productPage": "https://www.xteink.com/products/xteink-x4-pro-pocket-ereader",
+    "imageSource": "https://www.xteink.com/products/xteink-x4-pro-pocket-ereader"
+  },
+  "source": {
+    "repo": "https://github.com/tuya/TuyaOpen/tree/master/boards/ESP32/XTEINK_X4_PRO"
+  }
+}

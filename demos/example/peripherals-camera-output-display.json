@@ -54,6 +54,22 @@
           ]
         }
       ]
+    },
+    {
+      "board": "atk-t5ai-mini-board",
+      "options": [
+        {
+          "file": "ATK_T5AI_MINI_BOARD_CAMERA_RGB_MD0700R.config",
+          "name": {
+            "en": "MD0700R + OV2640",
+            "zh-CN": "MD0700R + OV2640 摄像头"
+          },
+          "peripherals": [
+            "lcd-md0700r-rgb",
+            "camera-ov2640"
+          ]
+        }
+      ]
     }
   ],
   "documentation": {

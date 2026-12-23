@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "boardSymbol": "XTEINK_X4",
+  "memory": {
+    "flashBytes": 16777216,
+    "psramBytes": 0
+  },
+  "peripheralPatterns": {
+    "display": [
+      {
+        "id": "display",
+        "name": {
+          "en": "4.3-inch e-paper",
+          "zh-CN": "4.3 英寸电子纸"
+        },
+        "interface": "SPI",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "SPI": [
+            {
+              "role": "sck",
+              "gpio": 8
+            },
+            {
+              "role": "mosi",
+              "gpio": 10
+            },
+            {
+              "role": "cs",
+              "gpio": 21
+            },
+            {
+              "role": "dc",
+              "gpio": 4
+            },
+            {
+              "role": "rst",
+              "gpio": 5
+            },
+            {
+              "role": "busy",
+              "gpio": 6
+            }
+          ]
+        },
+        "model": "SSD1677",
+        "width": 800,
+        "height": 480,
+        "spiClockHz": 40000000,
+        "note": {
+          "en": "Use the BSP SSD1677 driver and board_x4_panel_viewable_get() for visible bounds. The panel shares SPI with the microSD card.",
+          "zh-CN": "通过 BSP 的 SSD1677 驱动刷新，使用 board_x4_panel_viewable_get() 取可视范围。屏与 microSD 共用 SPI。"
+        }
+      }
+    ],
+    "sd-card": [
+      {
+        "id": "sd-card",
+        "name": {
+          "en": "microSD",
+          "zh-CN": "microSD 卡"
+        },
+        "interface": "SPI",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "SPI": [
+            {
+              "role": "sck",
+              "gpio": 8
+            },
+            {
+              "role": "mosi",
+              "gpio": 10
+            },
+            {
+              "role": "miso",
+              "gpio": 7
+            },
+            {
+              "role": "cs",
+              "gpio": 12
+            }
+          ]
+        },
+        "note": {
+          "en": "Shared SPI data lines, with separate card and display chip selects.",
+          "zh-CN": "与显示屏共用 SPI 数据线，使用各自的片选。"
+        }
+      }
+    ],
+    "button": [
+      {
+        "id": "page-keys",
+        "name": {
+          "en": "ADC ladder keys",
+          "zh-CN": "ADC 电阻梯形按键"
+        },
+        "interface": "ADC",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "ADC": [
+            {
+              "role": "adc1",
+              "gpio": 1
+            },
+            {
+              "role": "adc2",
+              "gpio": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "power-key",
+        "name": {
+          "en": "Power key",
+          "zh-CN": "电源键"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 3,
+              "activeLevel": "low"
+            }
+          ]
+        }
+      }
+    ],
+    "power": [
+      {
+        "id": "power",
+        "name": {
+          "en": "Battery and USB charge sense",
+          "zh-CN": "电池与 USB 充电检测"
+        },
+        "interface": "ADC",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "ADC": [
+            {
+              "role": "battery",
+              "gpio": 0
+            },
+            {
+              "role": "charge_sense",
+              "gpio": 20
+            }
+          ]
+        },
+        "note": {
+          "en": "GPIO0 measures the single-cell battery through a 2:1 divider. GPIO20 is USB charge sense and should be kept out of the UART pin mux.",
+          "zh-CN": "GPIO0 经 2:1 分压测量单节电池，GPIO20 负责 USB 充电检测，应避开 UART 复用。"
+        }
+      }
+    ]
+  },
+  "links": {
+    "datasheet": "https://xteink.com.br/produtos/x4/",
+    "productPage": "https://www.moslln.com/products/xteink-x4",
+    "imageSource": "https://www.xteink.com/cdn/shop/files/9751757520181_.pic_hd.jpg?v=1757584213"
+  },
+  "source": {
+    "repo": "https://github.com/tuya/TuyaOpen/tree/master/boards/ESP32/XTEINK_X4"
+  }
+}

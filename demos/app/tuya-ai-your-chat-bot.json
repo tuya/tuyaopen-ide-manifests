@@ -361,6 +361,24 @@
           ]
         }
       ]
+    },
+    {
+      "board": "atk-t5ai-mini-board",
+      "options": [
+        {
+          "file": "ATK_T5AI_MINI_BOARD.config",
+          "name": {
+            "en": "ATK T5AI Mini with MD0240",
+            "zh-CN": "ATK T5AI Mini + MD0240"
+          },
+          "peripherals": [
+            "audio",
+            "button",
+            "led",
+            "lcd-md0240-spi"
+          ]
+        }
+      ]
     }
   ],
   "documentation": {
