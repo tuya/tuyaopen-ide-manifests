@@ -4,7 +4,7 @@ description: 'Shared MiniApp 小程序 and 面板 development and release workfl
 license: Apache-2.0
 compatibility: An authenticated IDE session with an open MiniApp project
 metadata:
-  version: 2.7.4
+  version: 2.7.5
   owner: miniapp-team
   deprecated: false
 ---

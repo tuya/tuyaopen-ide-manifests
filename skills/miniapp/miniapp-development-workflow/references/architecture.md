@@ -1,14 +1,19 @@
 # Architecture — Tuya Ray Panel MiniApp
 
-> All paths below are relative to the project's `source/miniapp/` directory
+> All paths below are relative to the active panel directory
 > (the root where `project.tuya.json` lives). All examples are from the actual
 > TuyaOpen-IDE-generated panel template; reproduce them in your project to
 > verify match.
 
+Read `surfaces.miniapp.path` in the project metadata (`architecture.json`).
+For TuyaOS, check `activeApp` in `.tuyaos/status.json` and use
+`software/TuyaOS/apps/<activeApp>/miniapp/`. For TuyaOpen use `source/miniapp/`.
+Confirm `project.tuya.json` exists there. If the App is unclear, ask before editing.
+
 ## 1. 物理目录结构
 
 ```
-source/miniapp/
+<panel>/
 ├── project.tuya.json         ← Tuya 平台项目元数据（不进代码逻辑）
 ├── ray.config.ts             ← Ray CLI 构建配置（webpack alias、plugins）
 ├── package.json              ← 依赖：@ray-js/{ray, panel-sdk, cli, smart-ui} + lodash-es

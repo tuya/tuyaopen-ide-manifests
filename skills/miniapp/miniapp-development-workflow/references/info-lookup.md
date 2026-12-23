@@ -15,7 +15,7 @@
 **脚本无任何额外依赖**：仅需 Python 3 标准库 + `curl`（Linux/macOS 预装；
 Windows 10 1803+ 内置 curl）。
 
-**脚本调用路径**：从项目根目录或 `source/miniapp/` 均可用相对路径
+**脚本调用路径**：在项目根目录使用相对路径
 `.agents/skills/miniapp-development-workflow/scripts/`；技能内部引用用 `scripts/` 简写。
 
 ## 禁止凭记忆回答的 5 类问题
@@ -30,14 +30,16 @@ Windows 10 1803+ 内置 curl）。
 
 ## 1. 跑 `validate.mjs` 做上线自检
 
+按 [architecture.md](architecture.md) 确认当前面板目录，将其路径赋给 `PANEL_DIR`。
+
 ```bash
-node .agents/skills/miniapp-development-workflow/scripts/validate.mjs
+node .agents/skills/miniapp-development-workflow/scripts/validate.mjs "$PANEL_DIR"
 ```
 
 输出形如：
 
 ```
-[miniapp-development-workflow] validating: /home/.../source/miniapp
+[miniapp-development-workflow] validating: /home/.../software/TuyaOS/apps/lamp/miniapp
 
  ✓ project.tuya.json present and parseable
  ✓ appVersion 1.0.0 (semver)
