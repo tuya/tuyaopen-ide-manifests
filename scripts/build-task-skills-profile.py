@@ -37,10 +37,15 @@ def build(output):
     output.mkdir(parents=True, exist_ok=True)
     migration = []
     for original in source['items']:
+        # This separate profile only targets the SDK and TuyaOS hosts.
+        targets = [s for s in original.get('sdks', ['tuyaopen']) if s in ('tuyaopen', 'tuyaos')]
+        if not targets:
+            continue
         sid = original['id']
         if sid in RETIRED:
             continue
         item = json.loads(json.dumps(original))
+        item['sdks'] = targets
         item['defaultEnabled'] = sid in BASE | TUYAOS
         item['summary'] = roles[sid]
         item['whenToUse'] = roles[sid]

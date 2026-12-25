@@ -26,7 +26,7 @@ Task bodies live in `task-skills/<id>.md`; corrected attachments in `task-skills
 
 One skill owns one meaningful task. Workflows compose tasks only for an explicitly requested sequence and endpoint. No task references a global start router for CLI identity, confirmation or output contracts: use the installed schema and effective-payload discovery. API references stay attached to their task; nested files named SKILL.md must not register accidental independent skills.
 
-Keep `id`, third-level directory and frontmatter name equal. `group` selects the install unit; `surface` selects display filtering; `sdks` selects product compatibility (omitted defaults to TuyaOpen). Do not infer any from another. TuyaOS tasks do not invent TuyaOpen CLI coverage. Dual-line cloud/MiniApp tasks use their available Host/provider tools.
+Keep `id`, third-level directory and frontmatter name equal. `group` selects the install unit; `surface` selects display filtering; `sdks` selects [Skill targets](../skills/README.md#skill-targets). Do not infer any from another. TuyaOS tasks do not invent TuyaOpen CLI coverage. Dual-line cloud/MiniApp tasks use their available Host/provider tools.
 
 Resolve project, then global, then catalogue. All files for an execution come from that root/contentHash. Broken higher-priority copies fail explicitly. Retiring a skill requires recorded unmodified hashes for every installed copy; missing proof preserves the copy. An install failure must not trigger retirement.
 

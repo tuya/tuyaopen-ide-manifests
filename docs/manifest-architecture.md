@@ -174,12 +174,14 @@ vendor/tuyaopen-ide-manifests/
 │   ├── wifi-sta.json
 │   └── ...
 └── skills/
-    ├── index.json                         # IDE AI Skills 注册表（32 条，两条产品线共用一份）
+    ├── index.json                         # IDE AI Skills 注册表（两条产品线共用一份）
     ├── core/                              # 技能载荷本体（SKILL.md/references/scripts）
     │   └── tuyaopen-start/                # 目录名恒等于条目 id；它 surface=embedded，
     │                                      #   却在 core/ 下 —— 目录是「安装组」不是 surface
     ├── embedded/
     │   ├── tuyaopen-embedded-build/
+    │   ├── tuyaopen-core-project/         # sdks: ["tuyaopen-core"]
+    │   ├── tuyaopen-core-development/
     │   ├── tuyaos-build/                  # sdks: ["tuyaos"]，另一条产品线
     │   └── ...
     ├── cloud/                             # tuyaopen-cloud/、iot-product-workflow/
@@ -200,18 +202,9 @@ vendor/tuyaopen-ide-manifests/
 > SKILL.md 里引用自身脚本必须写这个安装后路径。
 >
 > **`surface` 与目录无关，且仍是必填字段。** 它驱动 IDE 的筛选页签，`group` 驱动安装；
-> 两者正交，32 条里有 11 条不一致（如 `tuyaopen-start` 是 surface=embedded、group=core，
-> 每个 `tuyaopen-miniapp-*-panel` 是 surface=miniapp、group=scenario）。surface 分布
-> （embedded 18 / miniapp 13 / cloud 1）没变。**任何地方都不得从路径反推 surface** ——
-> 校验器 `check_source()` 比的是 `group`，不是 `surface`。2026-09-02 这次改版里，
-> 原名 `product` 的安装组一并改名 `cloud`；注意别和 `cli.groups` 混淆，那里的
-> `"product"` 指的是 `tuyaopen-cli` 的 `product` 命令组，两个词同名不同义，没有改。
->
-> 两条产品线共用这一份索引，区分它们的是每个条目的 `sdks` 字段（`tuyaopen` /
-> `tuyaos`，缺省为 `["tuyaopen"]`），不再是目录 —— 2026-09-02 之前是
-> `skills/TuyaOpen/` 与 `skills/TuyaOS/` 两棵树。两条线的载荷现在都进
-> `manifests.tar.gz`，由消费端按 `sdks` 过滤。详见
-> [`../skills/README.md`](../skills/README.md)。
+> 例如 `tuyaopen-start` 属于 `core` 安装组，其 `surface` 为 `embedded`。
+> SDK、Core 和 TuyaOS 共用一份索引。消费端根据 `sdks` 判断适用范围，再计算默认安装列表。
+> 详见 [Skills 适用范围](../skills/README.md#skill-targets)。
 >
 > 原 `tuya/TuyaOpen-dev-skills` 仓库已归档，其内容自 `skills` v0.2.0 起完整内联于本仓，
 > IDE 不再单独下载 `TuyaOpen-dev-skills.tar.gz`。

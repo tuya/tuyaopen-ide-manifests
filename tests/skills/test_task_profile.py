@@ -19,6 +19,7 @@ def test_profile_preserves_legacy_and_unique_resources(tmp_path):
     assert (REPO/'skills/index.json').read_bytes() == original
     ids = {i['id'] for i in index['items']}
     assert len(ids) == 19 and not ids & profile.RETIRED
+    assert all("tuyaopen-core" not in i["sdks"] for i in index["items"])
     for sdk, expected in [('tuyaopen', profile.BASE), ('tuyaos', profile.TUYAOS)]:
         defaults = {i['id'] for i in index['items'] if i['defaultEnabled'] and sdk in i.get('sdks', ['tuyaopen'])}
         assert defaults == expected
