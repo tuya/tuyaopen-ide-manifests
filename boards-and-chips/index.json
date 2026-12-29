@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "boardsAndChips",
-  "publishedAt": "2026-12-23T01:43:12Z",
+  "publishedAt": "2026-12-23T09:44:58Z",
   "items": [
     {
       "id": "tuya-t5-e1",
@@ -2373,6 +2373,53 @@
         "imu",
         "ir",
         "power"
+      ],
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "m5stack-stackchan",
+      "name": {
+        "en": "M5Stack StackChan (CoreS3)",
+        "zh-CN": "M5Stack StackChan（CoreS3）"
+      },
+      "manufacturer": {
+        "en": "M5Stack",
+        "zh-CN": "M5Stack"
+      },
+      "platformId": "esp32",
+      "variantId": "esp32s3",
+      "summary": {
+        "en": "K151 desktop robot with a CoreS3 controller, 2-inch touchscreen, camera, dual microphones and two feedback servos.",
+        "zh-CN": "K151 桌面机器人，搭载 CoreS3 主控、2 英寸触摸屏、摄像头、双麦克风和双轴反馈舵机。"
+      },
+      "image": {
+        "url": "images/m5stack-stackchan/m5stack-stackchan.jpg",
+        "width": 1200,
+        "height": 1200,
+        "alt": {
+          "en": "M5Stack StackChan (CoreS3)",
+          "zh-CN": "M5Stack StackChan（CoreS3）"
+        }
+      },
+      "detailUrl": "boards-and-chips/esp32/m5stack-stackchan.json",
+      "published": true,
+      "tags": [
+        "wifi",
+        "ble",
+        "display",
+        "touch",
+        "camera",
+        "audio",
+        "imu",
+        "led-pixel",
+        "nfc",
+        "sd-card",
+        "pmic",
+        "sensor",
+        "battery",
+        "toy"
       ],
       "sdks": [
         "tuyaopen"
