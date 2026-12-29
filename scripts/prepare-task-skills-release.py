@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare an isolated tasks-v2 release package; never publish or change latest."""
+"""Prepare an isolated tasks-v3 release package; never publish or change latest."""
 from __future__ import annotations
 
 import argparse
@@ -42,10 +42,8 @@ def main() -> None:
         staging = tmp / 'staging'
         subprocess.run([sys.executable, str(REPO / 'scripts/build-task-skills-profile.py'),
                         '--output', str(staging)], check=True)
-        for name in ('boards-and-chips', 'demos', 'platforms', 'miniapp-templates'):
-            source = REPO / name
-            if source.is_dir():
-                shutil.copytree(source, staging / name)
+        subprocess.run([sys.executable, str(REPO / 'scripts/validate-skills-index.py'),
+                        str(staging / 'skills/index.json')], check=True)
         archive = tmp / 'manifests.tar.gz'
         with tarfile.open(archive, 'w:gz') as tar:
             for child in sorted(staging.iterdir()):

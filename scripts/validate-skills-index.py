@@ -1283,7 +1283,7 @@ def main() -> int:
     check_skill_naming_contract(items)
     check_progressive_disclosure(items)
     check_markdown_relative_links(items)
-    task_profile = data.get('profile') == 'tasks-v2'
+    task_profile = data.get('profile') in ('tasks-v2', 'tasks-v3')
     if task_profile:
         check_task_profile(data, items)
     else:
@@ -1305,10 +1305,39 @@ def main() -> int:
     return 0
 
 
+def check_independent_tasks(items, retired):
+    """A task must work without loading any other skill."""
+    retired_name = re.compile(r'(?<![\w-])(?:' + '|'.join(map(re.escape, retired)) + r')(?![\w-])')
+    for item in items:
+        sid = item['id']
+        if item.get('requires'):
+            err(f'{sid}: task profile forbids prerequisite skills')
+        root = REPO_ROOT / item['source']['localPath']
+        for md in root.rglob('*.md'):
+            if md.name == 'SKILL.md' and md.parent != root:
+                err(f'{sid}: nested SKILL.md at {md.relative_to(root)}')
+            text = md.read_text()
+            match = retired_name.search(text)
+            if match:
+                err(f'{sid}: {md.name} still refers to retired skill {match.group()}')
+            if sid == 'tuyaopen-miniapp-smart-ui':
+                for path in re.findall(r'(?<![\w./-])references/[\w./-]+\.md\b', text):
+                    if not (root/path).is_file():
+                        err(f'{sid}: missing attachment {path} in {md.name}')
+            for link in LINK_RE.finditer(FENCED_CODE_RE.sub('', text)):
+                path = link.group(2).strip().split('#')[0]
+                if path and not path.startswith(('http:', 'https:', 'mailto:', '/', '<')) and not (md.parent/path).resolve().is_relative_to(root.resolve()):
+                    err(f'{sid}: link leaves the task payload: {path}')
+
+
 def check_task_profile(data, items):
     """The explicit task source replaces the legacy router with tested discovery."""
     retired = {'tuyaopen-start', 'tuyaopen-embedded', 'tuyaopen-skill-maker',
                'iot-product-workflow', 'miniapp-development-workflow'}
+    v3 = data.get('profile') == 'tasks-v3'
+    if v3:
+        retired.add('tuyaopen-workflow-embedded-dev')
+        check_independent_tasks(items, retired)
     ids = {x.get('id') for x in items}
     if retired & ids:
         err('task profile still exposes retired task entries')
@@ -1319,10 +1348,14 @@ def check_task_profile(data, items):
     if not bootstrap.is_file() or not all(x in bootstrap.read_text() for x in ['skills.list', 'skills.resolve', 'skills read']):
         err('task profile must ship Host and CLI discovery instructions')
     by_id = {x['id']: x for x in items}
-    for sdk, expected in [
-        ('tuyaopen', {'tuyaopen-embedded-'+x for x in ['env-setup','project','hardware','build','flash','cli-debug','code-check']}),
-        ('tuyaos', {'tuyaos-build','tuyaos-hardware-vibe-coding'}),
-    ]:
+    sdk_tasks = ['env-setup','project','build','flash','cli-debug']
+    defaults = {'tuyaos': {'tuyaos-build','tuyaos-hardware-vibe-coding'}}
+    if v3:
+        defaults['tuyaopen-core'] = {'tuyaopen-core-project','tuyaopen-core-development'}
+    else:
+        sdk_tasks += ['hardware','code-check']
+    defaults['tuyaopen'] = {'tuyaopen-embedded-'+x for x in sdk_tasks}
+    for sdk, expected in defaults.items():
         selected = {x['id'] for x in items if x.get('defaultEnabled') and sdk in x.get('sdks', ['tuyaopen'])}
         closure = set(selected)
         pending = list(selected)

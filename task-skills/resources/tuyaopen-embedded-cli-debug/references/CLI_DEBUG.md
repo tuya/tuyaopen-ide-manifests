@@ -1,10 +1,5 @@
 # Device serial CLI (`tal_cli`) reference
 
-> Absorbed from the former standalone `tuyaopen-cli-debug` skill (merged
-> 2026-08-14, see `../SKILL.md` § *Send commands to the device CLI*). Full
-> detail for `scripts/cli_debug.py`, installed at
-> `.agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py`.
-
 Sends commands to the TuyaOpen device CLI over UART and returns the response.
 Useful for inspecting device state (heap, KV, filesystem, threads) without
 holding a foreground terminal open.
@@ -28,20 +23,20 @@ holding a foreground terminal open.
 ## Quick start
 
 ```bash
-# Discover available CLI commands (auto-detects port; baud is always 115200)
-python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py help
+# Discover available CLI commands (confirm the port and baud first)
+python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py -p "$PORT" -b "$BAUD" --json help
 
 # Send a single command
-python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py send "sys_version"
+python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py -p "$PORT" -b "$BAUD" --json send "sys_version"
 
-# Force a specific port (useful if auto-pick chooses the wrong ACM port)
-python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py -p /dev/ttyACM0 send "kv_list"
+# Use the confirmed port
+python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py -p "$PORT" -b "$BAUD" --json send "kv_list"
 
 # List candidate serial ports (no connection)
 python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py list-ports
 
 # JSON output for agent callers
-python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py --json help
+python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py -p "$PORT" -b "$BAUD" --json help
 ```
 
 ## Sub-commands
@@ -57,34 +52,15 @@ python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py --json he
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `-p, --port <dev>` | auto | Serial port (e.g. `/dev/ttyACM0`) |
-| `-b, --baud <rate>` | **115200** | Baud rate. tal_cli hardcodes 115200 on every platform — do not override unless you have patched the SDK. |
+| `-p, --port <dev>` | required for commands | Confirmed console port |
+| `-b, --baud <rate>` | required for commands | Confirmed console baud |
 | `--timeout <sec>` | 3.0 | Seconds to wait for CLI response |
 | `--json` | off | Output results as JSON (stable keys: `ok`, `output`, `error`, `hint`) |
 | `-v, --verbose` | off | Print port discovery and timing details to stderr |
 
-## Baud rate
+## Port and baud
 
-**Always 115200.** Hardcoded in `TuyaOpen/src/tal_cli/src/tal_cli.c:811`:
-
-```c
-cfg.base_cfg.baudrate = 115200;
-```
-
-This is platform-independent — T5AI, ESP32, T2, T3, LN882H all use 115200 for the
-`tal_cli` UART. Don't confuse this with the platform-specific log/monitor baud
-rate used by `tos.py monitor` (which can be 460800/921600 etc.); those use the
-chip vendor's own UART driver, not `tal_cli`.
-
-## T5AI dual-serial port selection
-
-T5AI dev boards expose **two** USB-serial ports (WCH CH34x dual-serial):
-
-- **Lower-numbered port** (e.g. `/dev/ttyACM0`) — typically flash port
-- **Higher-numbered port** (e.g. `/dev/ttyACM1`) — typically log/monitor/CLI port
-
-The script auto-picks the higher-numbered T5 port for CLI. Override with `-p` if
-output is garbled or empty (some custom boards may swap the ports).
+Verify the console against board documentation and firmware initialization. Check the UART settings used by the active firmware. A log monitor or bootloader may use a different port or rate. Enumeration order, USB bridge ID and OS port numbers alone cannot identify a console. Stop if the evidence is incomplete or contradictory.
 
 ## Common CLI commands
 
@@ -175,13 +151,11 @@ Beyond these, your app can register its own with `tal_cli_register_cmd()`.
 python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py --json list-ports
 
 # 2. Check what commands are available
-python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py --json help
+python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py -p "$PORT" -b "$BAUD" --json help
 
 # 3. Send a debug command
-python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py --json send "sys_heap"
+python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py -p "$PORT" -b "$BAUD" --json send "sys_heap"
 
-# 4. Reset the device remotely
-python .agents/skills/tuyaopen-embedded-cli-debug/scripts/cli_debug.py --json send "sys_reboot"
 ```
 
 ## No CLI response
@@ -215,26 +189,15 @@ fuser /dev/ttyACM1
 lsof /dev/ttyACM1
 ```
 
-Stop `tos.py monitor` (Ctrl+C then Enter), or `stop` the background monitor
-session described in `../SKILL.md` § *Capture device serial logs*, before
-using `cli_debug.py`.
+Identify the process holding the verified port. Release your own monitor or obtain permission from its owner before connecting.
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
 | `No response from device CLI` | Initialization, port, baud or registration unresolved | Check boot/port ownership and tal_cli_init, then inspect actual command registration |
-| `No response from device CLI` | Wrong port | Try the other ACM port with `-p /dev/ttyACM0` |
-| `No response from device CLI` | Wrong baud rate | Check platform baud table; use `--baud` |
 | `Cannot open /dev/ttyACM1` | Port held by another process | Stop `tos.py monitor`; `fuser /dev/ttyACM1` |
 | `Cannot open /dev/ttyACM1` | Permission denied | `sudo usermod -aG dialout $USER` then re-login |
 | `No serial port found` | Device not connected | Re-plug USB (data cable, not power-only) |
 | Garbled output | Wrong baud rate | Use `--baud` with the correct rate for your platform |
 | Response looks truncated | Command takes >3s | Increase `--timeout 10` |
-
-## See also
-
-- Background log capture and crash-dump decoding are covered in `../SKILL.md`
-  (this same skill, `tuyaopen-embedded-cli-debug`).
-- The full build → flash → monitor → analyze loop, and rebuilding firmware
-  with the CLI enabled, are out of scope here — resolve `tuyaopen-embedded-build` / `tuyaopen-embedded-flash` through project discovery and respect the requested endpoint.

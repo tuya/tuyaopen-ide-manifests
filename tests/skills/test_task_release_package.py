@@ -22,8 +22,8 @@ def test_task_release_isolated_from_default_and_version_gated(tmp_path):
     with tarfile.open(target / 'manifests.tar.gz') as tar:
         index = json.load(tar.extractfile('skills/index.json'))
         registry = json.load(tar.extractfile('registry.json'))
-        assert index['profile'] == 'tasks-v2'
-        assert len(index['items']) == 19
+        assert index['profile'] == 'tasks-v3'
+        assert len(index['items']) == 21
         assert 'tuyaopen-start' not in {item['id'] for item in index['items']}
         assert meta['domains']['skills']['version'] == registry['manifests']['skills']['version']
         assert 'boards-and-chips/index.json' in tar.getnames()

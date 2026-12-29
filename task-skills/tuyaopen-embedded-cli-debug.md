@@ -11,3 +11,5 @@ Own log capture, runtime CLI, panic/stack decoding and behavior diagnosis. Host 
 7. Classify errors from source and evidence. client no active tests client activation, not necessarily missing credentials. A warning is investigated in context, not automatically a failed device.
 
 Use this payload's [CLI reference](references/CLI_DEBUG.md), [crash decoding](references/CRASH_DECODE.md) and scripts/ only when needed. Never print AuthKey values from authorization/status output. Report observed behavior and unavailable physical checks separately.
+
+For DP transport failures consult [cloud connection](references/CLOUD_DP.md). Verify [error codes](references/ERROR_CODES.md) against the current SDK headers. On a failed step record the last verified result and stop before any further device write.
