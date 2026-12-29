@@ -21,6 +21,14 @@ def clear_errors():
     validator.errors.clear()
 
 
+def test_core_project_guide_names_all_optional_actions():
+    item = next(i for i in ITEMS if i["id"] == "tuyaopen-core-project")
+    guide = (ROOT / item["source"]["localPath"] / "SKILL.md").read_text()
+    actions = next(line for line in guide.splitlines() if "actions.json" in line)
+    for key in ("build", "run", "flash", "monitor"):
+        assert key in actions
+
+
 def test_core_payloads_and_targets():
     active = {item["id"]: item for item in ITEMS if "tuyaopen-core" in item["sdks"]}
     assert set(active) == CORE | SHARED

@@ -893,7 +893,7 @@
     },
     {
       "id": "tuyaopen-core-project",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "group": "embedded",
       "order": 80,
       "name": {
@@ -902,12 +902,12 @@
       },
       "surface": "embedded",
       "summary": {
-        "en": "Understand an existing host project and configure optional development commands.",
-        "zh-CN": "分析宿主工程，配置可选的编译、烧录和监视命令。"
+        "en": "Inspect the host project and configure optional build, run, flash and monitor commands.",
+        "zh-CN": "分析宿主工程，按需配置编译、运行、烧录和监视命令。"
       },
       "whenToUse": {
-        "en": "Inspect an imported host project or configure optional development commands.",
-        "zh-CN": "导入已有工程后分析构建方式，或配置编译、烧录和监视命令。"
+        "en": "Inspect an imported project or set up shortcuts to build, run, flash or monitor it.",
+        "zh-CN": "导入已有工程后分析构建方式，或配置编译、运行、烧录和监视命令。"
       },
       "cli": {
         "groups": "none",
