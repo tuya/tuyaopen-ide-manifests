@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "runtimeVersion": "0.1.3",
+  "manifestSha256": "4cbcd491f9f755efe7b7bbd18f736a65caa95d63824afc201e98cefe8ccaf458",
+  "installers": {
+    "install.ps1": "76d8fbcb4d0bd2be1fcc5ef9cdbc332740c3876c13e3fa4ad92b6813d5b131d0",
+    "install.sh": "638b6b5f3144fbc292853d01ce8dc9e9ecdc2a906b3ccc42c3fee3af148d7281"
+  }
+}
