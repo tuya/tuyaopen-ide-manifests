@@ -17,7 +17,7 @@ from release_contract import (  # noqa: E402
 
 def test_release_metadata_is_strict_and_increasing():
     assert load_ide_support() == {
-        "minVersion": "1.1.0",
+        "minVersion": "1.4.0",
         "maxVersionExclusive": "9.9.9",
     }
 

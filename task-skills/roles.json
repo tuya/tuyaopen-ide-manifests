@@ -35,17 +35,13 @@
     "en": "Manage local licenses, write/read device credentials and diagnose provisioning and activation separately.",
     "zh-CN": "管理授权码、设备凭据写入读回，并分别诊断配网、激活、MQTT 和 DP 状态。"
   },
-  "tuyaopen-workflow-embedded-dev": {
-    "en": "Coordinate an explicitly multi-stage firmware request, recover progress and hand over measured evidence; not the entry for every single build or log request.",
-    "zh-CN": "编排明确的多阶段固件任务、恢复进度和交接证据；单独编译、日志或外设请求直接使用对应任务技能。"
-  },
   "tuyaopen-cloud": {
     "en": "Create/read cloud products and DPs, synchronize and verify the requested schema using declared authenticated capabilities.",
     "zh-CN": "通过已声明的认证能力创建读取云产品与 DP、同步并读回验证；不自动进入固件或面板发布。"
   },
   "tuyaopen-miniapp": {
-    "en": "Create, implement, build and preview a panel; upload/review/publish/bind only through the endpoint requested.",
-    "zh-CN": "创建、开发、构建和预览面板，仅推进到用户要求的上传、提审、发布或绑定终点。"
+    "en": "Create or edit a panel, generate its device schema, build and preview locally.",
+    "zh-CN": "创建或维护面板、生成设备 schema、构建和本地预览。"
   },
   "tuyaopen-miniapp-ray-common": {
     "en": "Ray framework APIs, device context, lifecycle, routing and localization; specific Smart UI props belong to smart-ui.",
@@ -74,5 +70,17 @@
   "tuyaos-hardware-vibe-coding": {
     "en": "Implement TuyaOS peripherals using APIs evidenced in the active SDK and integrate the active app.",
     "zh-CN": "按当前 SDK 有据可查的 TAL/TKL API 实现 TuyaOS 外设并接入当前 APP。"
+  },
+  "tuyaopen-core-project": {
+    "en": "Inspect an imported project or set up shortcuts to build, run, flash or monitor it.",
+    "zh-CN": "导入已有工程后分析构建方式，或配置编译、运行、烧录和监视命令。"
+  },
+  "tuyaopen-core-development": {
+    "en": "Integrate Core, implement platform hooks or diagnose IoT, Agent and P2P features.",
+    "zh-CN": "接入 Core、适配平台接口，或排查联网、智能体和音视频问题。"
+  },
+  "tuyaopen-miniapp-release": {
+    "en": "Upload, submit for review, publish or bind an existing panel. Stop at the requested action.",
+    "zh-CN": "按指定的终点上传、提审、发布或绑定已有面板。"
   }
 }

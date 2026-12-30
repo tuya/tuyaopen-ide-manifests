@@ -25,14 +25,15 @@ energy stats in `miniapp-charts-library`).
 
 ```
 skills/
-├── index.json                     # THE registry — 24 items, both product lines
+├── index.json                     # THE registry — all Skill targets
 ├── core/                          # 2 payloads
 │   └── tuyaopen-start/  tuyaopen-skill-maker/          # foundation, not task skills
-├── embedded/                      # 13 payloads
+├── embedded/                      # SDK, Core and TuyaOS
 │   ├── tuyaopen-embedded/  tuyaopen-embedded-build/  tuyaopen-embedded-env-setup/
 │   ├── tuyaopen-embedded-project/  tuyaopen-embedded-add-board/  tuyaopen-embedded-code-check/
 │   ├── tuyaopen-embedded-cli-debug/  tuyaopen-embedded-flash/  tuyaopen-embedded-device-auth/
 │   ├── tuyaopen-embedded-hardware/                     # per-peripheral docs + lvgl/
+│   ├── tuyaopen-core-project/  tuyaopen-core-development/
 │   ├── tuyaopen-workflow-embedded-dev/
 │   └── tuyaos-build/  tuyaos-hardware-vibe-coding/     # sdks: ["tuyaos"] — the other product line
 ├── cloud/                         # 2 payloads
@@ -65,15 +66,8 @@ The rule is now an equality check the original never had.
 **Nothing may infer a surface from a path.** `surface` is still required on
 every item and is unchanged by the directory move — it drives the IDE's filter
 tabs ("which end of the product is this about"), while `group` drives installs
-("what am I setting out to do"). The two are fully orthogonal and disagree for
-**11 of the 32** items today: `tuyaopen-start` is `surface: "embedded"` with
-`group: "core"`; every `tuyaopen-miniapp-*-panel` playbook is
-`surface: "miniapp"` with `group: "scenario"`;
-`iot-product-workflow` is `surface: "embedded"` with `group: "cloud"`.
-Surface distribution — embedded 18, miniapp 13, cloud 1 — did not change when
-the directories did.
-
-Measure the disagreement rather than trusting the number above:
+("what am I setting out to do"). For example, `tuyaopen-start` uses `surface: "embedded"` and
+`group: "core"`. Check the current distribution with
 
 ```bash
 python3 -c "import json;d=json.load(open('skills/index.json'));\
@@ -82,39 +76,35 @@ print(sum(1 for i in d['items'] if i['group']!=i['surface']),'of',len(d['items']
 
 `check_source()` compares the path's second segment to `group`, **never** to
 `surface`. A doc or tool that reads a surface out of a payload path is reading
-the wrong field, and would be wrong about a third of the catalogue.
+the wrong field. The `cloud` install group and the CLI's `product` command group
+have separate roles.
 
-The group formerly called `product` was renamed **`cloud`** on 2026-09-02, in
-the same unreleased change. Do not confuse that rename with `cli.groups` in
-`index.json`, which names **`tuyaopen-cli` command groups**: the string
-`"product"` there is the `tuyaopen-cli product` command group and is still
-correct on the two items that declare it (`tuyaopen-cloud`,
-`iot-product-workflow`). Same word, two vocabularies — only the
-install group was renamed.
+### Skill targets
 
-### Two product lines, one index
+Set `sdks` explicitly for new items. Use a non-empty array of unique values.
 
-**`sdks` is the only thing that separates them.** 30 items carry
-`["tuyaopen"]`; two — `tuyaos-build` and `tuyaos-hardware-vibe-coding` — carry
-`["tuyaos"]`. Omitting the field still means `["tuyaopen"]`, so a hand-written
-entry that forgets it lands in the right line; every item happens to state it
-explicitly today, but the default is what makes that safe, not something to
-lean on.
+| Value | Project |
+|---|---|
+| `tuyaopen` | TuyaOpen SDK |
+| `tuyaopen-core` | TuyaOpen Core using the host project's tools |
+| `tuyaos` | TuyaOS |
 
-**Both lines ship.** `manifests.tar.gz` carries the whole `skills/` tree and
-the one index advertises every item in it, so the filtering happens at the
-**consumer**, never at the packager: `sdkAppliesToItem()` on the IDE side, the
-matching gate in the CLI's `skills` group. Deleting a path at release time
-would now hide a payload that the shipped index still points at.
+The validator keeps the historical `["tuyaopen"]` default for omitted fields.
+Use `["tuyaopen-core"]` for Core integration and project setup. Both live in
+`embedded/<id>/`. The `core/` group holds foundation skills. The release
+contains a single index and payload tree. Consumers select items by exact
+membership before applying `defaultEnabled` and resolving `requires`.
 
-The validator scopes by the same field, and that scoping is **not an
-exemption**. Rules that describe a *relationship with the `tuyaopen-cli` CLI* — the
-`cli` declaration and its Shortcuts agreement, the `tuyaopen-start` routing-table
-coverage, the `triggers` coverage — run only for items `applies_to_tuyaopen()`
-accepts, because asserting them about a TuyaOS skill would assert something
-meaningless: there is no CLI command group for it to name. Every other rule —
-frontmatter, the id/directory agreement, `.agents/skills/…` path integrity,
-`version`, orphans — applies to the whole tree, both lines included.
+List multiple targets only when every target can follow the instructions.
+Each required skill must cover every target of its caller. Cloud and MiniApp
+workflows using the IDE Broker can run in Core projects with the relevant
+capabilities. MiniApp guides that rely on the SDK router remain outside Core.
+
+The SDK CLI and `tuyaopen-start` routing checks apply to entries targeting
+`tuyaopen`. Core-only entries use standard string frontmatter for
+`compatibility` and declare `cli.groups` as `"none"` with a reason.
+Keep default installation in the index so clients scanning cached files
+before loading the index cannot infer Core defaults from the payload.
 
 #### What this replaced
 
@@ -353,9 +343,7 @@ fields are never enumerated, so shipped builds ignore it silently.
    `name` / `summary` / `whenToUse` are required in **both** `en` and `zh-CN`.
    `--surface` is the capability surface (`embedded` / `cloud` / `miniapp`) and
    is now **unrelated to the payload directory** — set it from what the skill
-   is about, not from where you put it. `sdks` may be omitted for a TuyaOpen
-   skill (the default is `["tuyaopen"]`); a TuyaOS skill must set `["tuyaos"]`
-   explicitly, and those two values are the whole vocabulary. `version`
+   is about, not from where you put it. Set [Skill targets](#skill-targets) in `sdks`. `version`
    defaults to `1.0.0` (`--skill-version` to override).
 
    **`skills add` has no `--group` flag yet**, and `group` is required on every
