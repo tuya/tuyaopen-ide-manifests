@@ -12,3 +12,5 @@ Own compiling, cleaning, Kconfig, linker errors and third-party source integrati
 8. Installed libraries still need the correct CMake include/source/link wiring. Read [dependency integration](references/cmake-dependencies.md).
 
 Read [Kconfig semantics](references/KCONFIG_GUIDE.md) and [config CLI](references/CONFIG_CLI.md) only when needed. Report the actual artifact paths and tested configuration. Flash is a separate requested action.
+
+For an explicitly requested Linux build **and run**, inspect `scripts/build_run.py` in this payload. Do not run it for a build-only request.

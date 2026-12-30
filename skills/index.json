@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "skills",
-  "publishedAt": "2026-12-23T00:00:00Z",
+  "publishedAt": "2026-12-25T07:02:00Z",
   "publishedBy": "tuya/tuyaopen-ide-manifests",
   "items": [
     {
@@ -341,7 +341,8 @@
       },
       "sdks": [
         "tuyaopen",
-        "tuyaos"
+        "tuyaos",
+        "tuyaopen-core"
       ],
       "owner": "cloud-team",
       "deprecated": false
@@ -407,7 +408,8 @@
       },
       "sdks": [
         "tuyaopen",
-        "tuyaos"
+        "tuyaos",
+        "tuyaopen-core"
       ],
       "owner": "cloud-team",
       "deprecated": false
@@ -890,6 +892,89 @@
       "deprecated": false
     },
     {
+      "id": "tuyaopen-core-project",
+      "version": "1.0.1",
+      "group": "embedded",
+      "order": 80,
+      "name": {
+        "en": "Core project setup",
+        "zh-CN": "Core 工程与快捷操作"
+      },
+      "surface": "embedded",
+      "summary": {
+        "en": "Inspect the host project and configure optional build, run, flash and monitor commands.",
+        "zh-CN": "分析宿主工程，按需配置编译、运行、烧录和监视命令。"
+      },
+      "whenToUse": {
+        "en": "Inspect an imported project or set up shortcuts to build, run, flash or monitor it.",
+        "zh-CN": "导入已有工程后分析构建方式，或配置编译、运行、烧录和监视命令。"
+      },
+      "cli": {
+        "groups": "none",
+        "reason": "Works with the host project's own development tools."
+      },
+      "triggers": [
+        "TuyaOpen Core",
+        "配置开发命令"
+      ],
+      "tags": [
+        "tuyaopen-core"
+      ],
+      "defaultEnabled": true,
+      "installPayload": "embedded/tuyaopen-core-project",
+      "related": [],
+      "source": {
+        "localPath": "skills/embedded/tuyaopen-core-project"
+      },
+      "sdks": [
+        "tuyaopen-core"
+      ],
+      "owner": "core-team",
+      "deprecated": false
+    },
+    {
+      "id": "tuyaopen-core-development",
+      "version": "1.0.0",
+      "group": "embedded",
+      "order": 81,
+      "name": {
+        "en": "Core integration and application development",
+        "zh-CN": "Core 集成与业务开发"
+      },
+      "surface": "embedded",
+      "summary": {
+        "en": "Integrate Core into the existing SDK and develop IoT, Agent or P2P features.",
+        "zh-CN": "保留原有 SDK，处理 Core 集成、平台移植、IoT、智能体及音视频开发。"
+      },
+      "whenToUse": {
+        "en": "Integrate Core, implement platform hooks or diagnose IoT, Agent and P2P features.",
+        "zh-CN": "接入 Core、适配平台接口，或排查联网、智能体和音视频问题。"
+      },
+      "cli": {
+        "groups": "none",
+        "reason": "Works with the host project's own development tools."
+      },
+      "triggers": [
+        "TuyaOpen Core",
+        "集成 Core",
+        "平台移植"
+      ],
+      "tags": [
+        "tuyaopen-core"
+      ],
+      "defaultEnabled": true,
+      "installPayload": "embedded/tuyaopen-core-development",
+      "related": [],
+      "source": {
+        "localPath": "skills/embedded/tuyaopen-core-development"
+      },
+      "sdks": [
+        "tuyaopen-core"
+      ],
+      "owner": "core-team",
+      "deprecated": false
+    },
+    {
       "id": "tuyaopen-miniapp",
       "version": "2.5.3",
       "group": "miniapp",
@@ -949,7 +1034,8 @@
       },
       "sdks": [
         "tuyaopen",
-        "tuyaos"
+        "tuyaos",
+        "tuyaopen-core"
       ],
       "owner": "miniapp-team",
       "deprecated": false
@@ -1018,7 +1104,8 @@
       },
       "sdks": [
         "tuyaopen",
-        "tuyaos"
+        "tuyaos",
+        "tuyaopen-core"
       ],
       "owner": "miniapp-team",
       "deprecated": false

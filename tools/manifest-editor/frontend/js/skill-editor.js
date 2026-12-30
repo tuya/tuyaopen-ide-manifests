@@ -14,7 +14,7 @@ import { apiClient } from './api-client.js';
 import { showNotification, showError, escapeHtml } from './utils.js';
 import i18n from './i18n.js';
 
-const SDKS = ['tuyaopen', 'tuyaos'];
+const SDKS = ['tuyaopen', 'tuyaos', 'tuyaopen-core'];
 
 const pickLoc = (loc) => {
   const lang = i18n.getLanguage();
@@ -79,7 +79,7 @@ export function renderSkillForm(skill) {
   const commands = (s.commands || []).join(', ');
   const related = (s.related || []).join(', ');
   const enabled = s.defaultEnabled !== false;
-  const sdks = Array.isArray(s.sdks) ? s.sdks : [];
+  const sdks = Array.isArray(s.sdks) ? s.sdks : ['tuyaopen'];
 
   const surfaceOpt = (v, label) =>
     `<option value="${v}" ${surface === v ? 'selected' : ''}>${label}</option>`;
@@ -134,7 +134,7 @@ export function renderSkillForm(skill) {
       <div class="form-group">
         <label class="form-label" data-i18n="skillSdks">Applies to SDK(s)</label>
         <div class="skill-sdks-checks">${SDKS.map(sdkCheck).join('')}</div>
-        <small style="color: var(--color-muted);" data-i18n="skillSdksHint">Leave both unchecked = TuyaOpen only (default).</small>
+        <small style="color: var(--color-muted);" data-i18n="skillTargetRequired">Select at least one SDK.</small>
       </div>
 
       <!-- Summary -->
@@ -202,6 +202,11 @@ const splitCsv = (v) => (v ? v.split(',').map((x) => x.trim()).filter(Boolean) :
 export async function saveSkillForm(skillId) {
   const orderRaw = document.getElementById('skillOrder').value.trim();
   const sdks = [...document.querySelectorAll('.skill-sdk-cb:checked')].map((cb) => cb.value);
+
+  if (!sdks.length) {
+    showError('Invalid', i18n.t('skillTargetRequired'));
+    return false;
+  }
 
   const data = {
     surface: document.getElementById('skillSurface').value,

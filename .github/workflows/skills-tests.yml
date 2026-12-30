@@ -6,6 +6,7 @@ on:
       - "skills/**"
       - "task-skills/**"
       - "docs/skill-authoring.md"
+      - "tools/manifest-editor/**"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/skills-tests.yml"
@@ -16,6 +17,7 @@ on:
       - "skills/**"
       - "task-skills/**"
       - "docs/skill-authoring.md"
+      - "tools/manifest-editor/**"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/skills-tests.yml"
@@ -48,3 +50,6 @@ jobs:
       # tests/scripts covers this repo's own CI scripts.
       - name: Run skill and repo script tests
         run: python3 -m pytest tests -q
+
+      - name: Check skill target selection in the manifest editor
+        run: node --test tools/manifest-editor/test/skill-targets.test.js

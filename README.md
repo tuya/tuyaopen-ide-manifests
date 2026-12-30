@@ -128,8 +128,8 @@ group — `manufacturer` wins whenever both are present.
   ways reads as two vendors.
 - **SDK applicability** (`sdks`) — optional array marking which SDK(s) an
   entry applies to, on `boardsAndChips` / `demos` / `skills` items.
-  Values: `"tuyaopen"`, `"tuyaos"`; an entry may list one or both
-  (`["tuyaopen", "tuyaos"]` is allowed when a skill applies to both lines).
+  Boards and demos accept `tuyaopen` and `tuyaos`. Skills also accept
+  `tuyaopen-core`. See [Skill targets](skills/README.md#skill-targets).
   **Omitted ⇒ `["tuyaopen"]`** — every pre-existing entry is
   TuyaOpen-only, so existing data needs no back-fill; only TuyaOS-capable
   entries have to set the field explicitly.

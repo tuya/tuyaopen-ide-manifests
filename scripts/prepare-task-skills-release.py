@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare an isolated tasks-v2 release package; never publish or change latest."""
+"""Prepare an isolated tasks-v3 release package; never publish or change latest."""
 from __future__ import annotations
 
 import argparse
@@ -12,12 +12,15 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from release_contract import build_release_manifest, validate_ide_support, validate_version, write_release_manifest
+from release_contract import (
+    build_release_manifest,
+    load_ide_support,
+    validate_ide_support,
+    validate_version,
+    write_release_manifest,
+)
 
 REPO = Path(__file__).resolve().parents[1]
-# IDE v1.0.1 still requires tuyaopen-start, as verified against its tagged
-# client in the compatibility matrix. Future compatible versions must be newer.
-LAST_KNOWN_INCOMPATIBLE_IDE = (1, 0, 1)
 
 
 def main() -> None:
@@ -29,8 +32,9 @@ def main() -> None:
     args = parser.parse_args()
     validate_version(args.version, 'version')
     support = validate_ide_support({'minVersion': args.min_ide_version, 'maxVersionExclusive': args.max_ide_version})
-    if tuple(map(int, support['minVersion'].split('.'))) <= LAST_KNOWN_INCOMPATIBLE_IDE:
-        raise ValueError('minimum IDE version must be newer than 1.0.1, which still requires tuyaopen-start')
+    minimum = load_ide_support()['minVersion']
+    if tuple(map(int, support['minVersion'].split('.'))) < tuple(map(int, minimum.split('.'))):
+        parser.error(f'--min-ide-version must be at least {minimum} as required by release-metadata.json')
     output = args.output.resolve()
     if output.is_relative_to(REPO.resolve()):
         raise ValueError('output must be outside the manifests source tree')
@@ -42,10 +46,8 @@ def main() -> None:
         staging = tmp / 'staging'
         subprocess.run([sys.executable, str(REPO / 'scripts/build-task-skills-profile.py'),
                         '--output', str(staging)], check=True)
-        for name in ('boards-and-chips', 'demos', 'platforms', 'miniapp-templates'):
-            source = REPO / name
-            if source.is_dir():
-                shutil.copytree(source, staging / name)
+        subprocess.run([sys.executable, str(REPO / 'scripts/validate-skills-index.py'),
+                        str(staging / 'skills/index.json')], check=True)
         archive = tmp / 'manifests.tar.gz'
         with tarfile.open(archive, 'w:gz') as tar:
             for child in sorted(staging.iterdir()):

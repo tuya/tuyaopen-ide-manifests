@@ -11,10 +11,8 @@ const router = express.Router();
 // with the install groups core/embedded/cloud/miniapp/scenario, which this
 // endpoint does not edit.
 const SURFACES = ['embedded', 'cloud', 'miniapp'];
-// The whole vocabulary; `sdks` is what separates the two product lines since
-// 2026-09-02 (before that a directory did, and the validator briefly accepted
-// 'tuyaopen' alone — this list stayed correct through that narrowing).
-const SDKS = ['tuyaopen', 'tuyaos'];
+// Only the Skills domain supports the Core target.
+const SDKS = ['tuyaopen', 'tuyaos', 'tuyaopen-core'];
 
 // Editable metadata fields. id / source / installPayload are bound to the skill
 // payload location (skills/<group>/<id>/ — the second segment is the INSTALL
@@ -111,17 +109,13 @@ router.patch('/:id', asyncHandler(async (req, res) => {
     }
   }
 
-  // sdks — optional SDK-applicability flag. Omitted/empty ⇒ default (drop field).
+  // Preserve the existing targets on partial edits. An explicit list must be valid.
   if (u.sdks !== undefined) {
-    const arr = cleanStringArray(u.sdks);
-    if (arr && arr.length) {
-      if (!arr.every((s) => SDKS.includes(s))) {
-        return res.status(400).json({ success: false, error: `sdks must be a subset of ${SDKS.join(', ')}` });
-      }
-      item.sdks = arr;
-    } else {
-      delete item.sdks;
+    if (!Array.isArray(u.sdks) || !u.sdks.length || new Set(u.sdks).size !== u.sdks.length ||
+        !u.sdks.every((s) => SDKS.includes(s))) {
+      return res.status(400).json({ success: false, error: `Choose unique SDKs from ${SDKS.join(', ')}` });
     }
+    item.sdks = u.sdks;
   }
 
   await manifestLoader.saveSkillsIndex(skills);

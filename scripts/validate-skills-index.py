@@ -82,7 +82,7 @@ GROUPS = {"core", "embedded", "cloud", "miniapp", "scenario"}
 # describe a *relationship with the tuyaopen CLI* are therefore scoped by
 # `applies_to_tuyaopen()` rather than by subtree — which is the same scoping the
 # subtree used to buy, expressed against the field that actually states it.
-SDKS = {"tuyaopen", "tuyaos"}
+SDKS = {"tuyaopen", "tuyaopen-core", "tuyaos"}
 # `tuyaopen` CLI 的命令组。权威来源是 CLI 自己的 `tuyaopen schema list`，这里是一份
 # 手工镜像 —— manifests 仓不能依赖 IDE 仓的产物，所以只能镜像。CLI 改组名时两边一起改，
 # 而这份镜像过期正是我们想让它红的时刻（技能会声明一个不存在的组）。
@@ -224,12 +224,12 @@ def check_item(item, index: int, seen_ids: set) -> None:
     if not is_str(item.get("installPayload")):
         err(f"{label}: 'installPayload' missing or not a non-empty string")
 
-    # Optional SDK applicability flag. Omitted ⇒ ["tuyaopen"]; when present
-    # it must be a non-empty array of known SDK ids.
-    sdks = item.get("sdks")
-    if sdks is not None:
-        if not isinstance(sdks, list) or not sdks or not all(s in SDKS for s in sdks):
-            err(f"{label}: 'sdks' when present must be a non-empty array of {sorted(SDKS)}, got {sdks!r}")
+    if "sdks" in item:
+        sdks = item["sdks"]
+        if (not isinstance(sdks, list) or not sdks
+                or not all(isinstance(s, str) and s in SDKS for s in sdks)
+                or len(set(sdks)) != len(sdks)):
+            err(f"{label}: 'sdks' must be a non-empty array of unique targets from {sorted(SDKS)}, got {sdks!r}")
 
     check_source(label, item)
 
@@ -363,13 +363,8 @@ def check_requires(items: list, ids: set) -> None:
     mistake (the installer's cycle guard tolerates a cycle at runtime, but
     there is never a legitimate reason to author one directly here).
 
-    **It must also not cross the product line** (2026-09-02). While the two
-    lines had separate index files a cross-line `requires` was unwritable; one
-    merged index makes it expressible, and it would resolve here and then
-    silently do nothing in the product — every consumer filters on `sdks`
-    before the installer sees the list, so the dependency would be dropped and
-    the "brought in transitively" promise quietly broken with no error anywhere.
-    A prevention lock: zero such edges exist today, so a hit is always new.
+    Each consumer filters before resolving dependencies. A shared dependency
+    may serve extra targets, but must cover every target of the requiring item.
     """
     by_id = {i.get("id"): i for i in items if isinstance(i, dict) and is_str(i.get("id"))}
     for index, item in enumerate(items):
@@ -389,13 +384,10 @@ def check_requires(items: list, ids: set) -> None:
                 err(f"{label}: requires id {ref!r} does not resolve to a known item")
             elif is_str(item.get("id")) and ref == item["id"]:
                 err(f"{label}: 'requires' must not reference its own id")
-            elif applies_to_tuyaopen(item) != applies_to_tuyaopen(by_id.get(ref, {})):
-                err(
-                    f"{label}: requires id {ref!r}, which belongs to the other "
-                    f"product line ('sdks' differs). Consumers filter on 'sdks' "
-                    f"before the installer runs, so this edge would resolve here "
-                    f"and then be silently dropped."
-                )
+            else:
+                missing = skill_targets(item) - skill_targets(by_id[ref])
+                if missing:
+                    err(f"{label}: requires id {ref!r} missing from sdks {sorted(missing)}")
 
 
 def check_aliases(items: list, ids: set) -> None:
@@ -436,29 +428,20 @@ def check_aliases(items: list, ids: set) -> None:
             seen_aliases[alias] = item_id
 
 
+def skill_targets(item: dict) -> set[str]:
+    """Keep the historical SDK default for legacy entries. check_item reports malformed lists."""
+    values = item.get("sdks", ["tuyaopen"])
+    return {s for s in values if isinstance(s, str)} if isinstance(values, list) else set()
+
+
 def applies_to_tuyaopen(item: dict) -> bool:
-    """Does this item belong to the TuyaOpen product line?
+    """Only the full SDK uses CLI declarations, tuyaopen-start and its routing table."""
+    return "tuyaopen" in skill_targets(item)
 
-    The scope four rules below need, and the reason `sdks` exists. Some rules
-    here describe a *relationship with the `tuyaopen` CLI* — the `cli`
-    declaration, the Shortcuts agreement, the routing table, the trigger
-    coverage. Asserting those about a TuyaOS skill would assert something
-    meaningless: there is no `tuyaopen-cli` command group for it to name and no
-    `tuyaopen-start` routing table it belongs in.
 
-    Until 2026-09-02 the same scope was bought with a path (`GOVERNED_SUBTREE =
-    "TuyaOpen"`, two `rglob`s rooted at it). That worked only because the two
-    lines lived in separate directories and only one of them shipped. Both now
-    live in one tree and both ship, so the question "which line is this?" has to
-    be asked of the data that states it. Omitted `sdks` still means
-    `["tuyaopen"]`, matching `sdkAppliesToItem()` on the IDE side — the two
-    defaults must not drift apart, since a disagreement would make an item the
-    validator governs invisible to the product, or the reverse.
-    """
-    sdks = item.get("sdks")
-    if not isinstance(sdks, list) or not sdks:
-        return True
-    return "tuyaopen" in sdks
+def uses_standard_frontmatter(item: dict) -> bool:
+    """Only TuyaOS-exclusive payloads retain the historical list format."""
+    return skill_targets(item) != {"tuyaos"}
 
 
 def check_orphan_skill_dirs(items: list) -> None:
@@ -713,7 +696,8 @@ def check_cli_declaration(items: list) -> None:
             err(e)
 
     for item in items:
-        if not applies_to_tuyaopen(item):
+        targets = skill_targets(item)
+        if not targets.intersection({"tuyaopen", "tuyaopen-core"}):
             continue
         label = f"item {item.get('id', '?')!r}"
         cli = item.get("cli")
@@ -723,6 +707,9 @@ def check_cli_declaration(items: list) -> None:
             continue
 
         groups = cli.get("groups")
+        if "tuyaopen-core" in targets and "tuyaopen" not in targets and groups != "none":
+            err(f"{label}: Core skills without SDK support must declare cli.groups as 'none'")
+            continue
         if groups == "none":
             if not is_str(cli.get("reason")):
                 err(f"{label}: cli.groups is \"none\" but there is no 'reason' — "
@@ -883,14 +870,14 @@ def check_frontmatter_parses(items: list) -> None:
                 err(f"{label}: {local_path}/SKILL.md frontmatter missing non-empty 'license'")
 
             compat = parsed.get("compatibility")
-            if applies_to_tuyaopen(item):
+            if uses_standard_frontmatter(item):
                 valid_compat = isinstance(compat, str) and 0 < len(compat.strip()) <= 500
             else:
                 # TuyaOS-only payloads are intentionally unchanged in this migration.
                 # Their historical compatibility field is a non-empty list.
                 valid_compat = isinstance(compat, list) and bool(compat)
             if not valid_compat:
-                shape = "1-500 character string" if applies_to_tuyaopen(item) else "non-empty list"
+                shape = "1-500 character string" if uses_standard_frontmatter(item) else "non-empty list"
                 err(f"{label}: {local_path}/SKILL.md frontmatter 'compatibility' must be a {shape}")
 
             desc = parsed.get("description")
@@ -935,7 +922,7 @@ def check_official_skill_shape(items: list) -> None:
             continue
         payload_root = (REPO_ROOT / local_path).resolve()
         seen.add(payload_root)
-        if not applies_to_tuyaopen(item):
+        if not uses_standard_frontmatter(item):
             legacy_roots.append(payload_root)
     for md in (REPO_ROOT / "skills").rglob("SKILL.md"):
         payload_dir = md.parent.resolve()
@@ -1296,7 +1283,7 @@ def main() -> int:
     check_skill_naming_contract(items)
     check_progressive_disclosure(items)
     check_markdown_relative_links(items)
-    task_profile = data.get('profile') == 'tasks-v2'
+    task_profile = data.get('profile') in ('tasks-v2', 'tasks-v3')
     if task_profile:
         check_task_profile(data, items)
     else:
@@ -1318,10 +1305,39 @@ def main() -> int:
     return 0
 
 
+def check_independent_tasks(items, retired):
+    """A task must work without loading any other skill."""
+    retired_name = re.compile(r'(?<![\w-])(?:' + '|'.join(map(re.escape, retired)) + r')(?![\w-])')
+    for item in items:
+        sid = item['id']
+        if item.get('requires'):
+            err(f'{sid}: task profile forbids prerequisite skills')
+        root = REPO_ROOT / item['source']['localPath']
+        for md in root.rglob('*.md'):
+            if md.name == 'SKILL.md' and md.parent != root:
+                err(f'{sid}: nested SKILL.md at {md.relative_to(root)}')
+            text = md.read_text()
+            match = retired_name.search(text)
+            if match:
+                err(f'{sid}: {md.name} still refers to retired skill {match.group()}')
+            if sid == 'tuyaopen-miniapp-smart-ui':
+                for path in re.findall(r'(?<![\w./-])references/[\w./-]+\.md\b', text):
+                    if not (root/path).is_file():
+                        err(f'{sid}: missing attachment {path} in {md.name}')
+            for link in LINK_RE.finditer(FENCED_CODE_RE.sub('', text)):
+                path = link.group(2).strip().split('#')[0]
+                if path and not path.startswith(('http:', 'https:', 'mailto:', '/', '<')) and not (md.parent/path).resolve().is_relative_to(root.resolve()):
+                    err(f'{sid}: link leaves the task payload: {path}')
+
+
 def check_task_profile(data, items):
     """The explicit task source replaces the legacy router with tested discovery."""
     retired = {'tuyaopen-start', 'tuyaopen-embedded', 'tuyaopen-skill-maker',
                'iot-product-workflow', 'miniapp-development-workflow'}
+    v3 = data.get('profile') == 'tasks-v3'
+    if v3:
+        retired.add('tuyaopen-workflow-embedded-dev')
+        check_independent_tasks(items, retired)
     ids = {x.get('id') for x in items}
     if retired & ids:
         err('task profile still exposes retired task entries')
@@ -1332,10 +1348,17 @@ def check_task_profile(data, items):
     if not bootstrap.is_file() or not all(x in bootstrap.read_text() for x in ['skills.list', 'skills.resolve', 'skills read']):
         err('task profile must ship Host and CLI discovery instructions')
     by_id = {x['id']: x for x in items}
-    for sdk, expected in [
-        ('tuyaopen', {'tuyaopen-embedded-'+x for x in ['env-setup','project','hardware','build','flash','cli-debug','code-check']}),
-        ('tuyaos', {'tuyaos-build','tuyaos-hardware-vibe-coding'}),
-    ]:
+    sdk_tasks = ['env-setup','project','build','flash','cli-debug']
+    defaults = {'tuyaos': {'tuyaos-build','tuyaos-hardware-vibe-coding'}}
+    if v3:
+        sdk_tasks += ['hardware', 'device-auth']
+        defaults['tuyaopen-core'] = {'tuyaopen-core-project','tuyaopen-core-development'}
+    else:
+        sdk_tasks += ['hardware','code-check']
+    defaults['tuyaopen'] = {'tuyaopen-embedded-'+x for x in sdk_tasks}
+    for sdk, expected in defaults.items():
+        if v3:
+            expected = expected | {'tuyaopen-cloud'}
         selected = {x['id'] for x in items if x.get('defaultEnabled') and sdk in x.get('sdks', ['tuyaopen'])}
         closure = set(selected)
         pending = list(selected)
