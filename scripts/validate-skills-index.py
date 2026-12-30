@@ -1351,11 +1351,14 @@ def check_task_profile(data, items):
     sdk_tasks = ['env-setup','project','build','flash','cli-debug']
     defaults = {'tuyaos': {'tuyaos-build','tuyaos-hardware-vibe-coding'}}
     if v3:
+        sdk_tasks += ['hardware', 'device-auth']
         defaults['tuyaopen-core'] = {'tuyaopen-core-project','tuyaopen-core-development'}
     else:
         sdk_tasks += ['hardware','code-check']
     defaults['tuyaopen'] = {'tuyaopen-embedded-'+x for x in sdk_tasks}
     for sdk, expected in defaults.items():
+        if v3:
+            expected = expected | {'tuyaopen-cloud'}
         selected = {x['id'] for x in items if x.get('defaultEnabled') and sdk in x.get('sdks', ['tuyaopen'])}
         closure = set(selected)
         pending = list(selected)

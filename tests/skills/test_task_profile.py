@@ -24,9 +24,6 @@ def test_profile_preserves_legacy_and_unique_resources(tmp_path):
     assert not any(i.get('requires') for i in index['items'])
     for sdk, count in [('tuyaopen', 17), ('tuyaos', 10), ('tuyaopen-core', 5)]:
         assert sum(sdk in i['sdks'] for i in index['items']) == count
-    for sdk, expected in [('tuyaopen', profile.BASE), ('tuyaos', profile.TUYAOS), ('tuyaopen-core', profile.CORE)]:
-        defaults = {i['id'] for i in index['items'] if i['defaultEnabled'] and sdk in i.get('sdks', ['tuyaopen'])}
-        assert defaults == expected
     old = REPO/'skills/miniapp/miniapp-development-workflow'
     for name in ['scripts/fetch_doc.py','scripts/search_help.py']:
         assert (out/'skills/miniapp/tuyaopen-miniapp'/name).read_text() == (old/name).read_text().replace('miniapp-development-workflow', 'tuyaopen-miniapp')
@@ -52,6 +49,20 @@ def test_profile_preserves_legacy_and_unique_resources(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
     with pytest.raises(ValueError, match='never overwrite'):
         profile.build(out)
+
+
+def test_project_defaults_include_cloud_and_exclude_panels(tmp_path):
+    items = profile.build(tmp_path/'tasks')['items']
+    expected = {
+        'tuyaopen': {'tuyaopen-embedded-' + name for name in (
+            'env-setup', 'project', 'build', 'flash', 'cli-debug', 'hardware', 'device-auth')},
+        'tuyaos': {'tuyaos-build', 'tuyaos-hardware-vibe-coding'},
+        'tuyaopen-core': {'tuyaopen-core-project', 'tuyaopen-core-development'},
+    }
+    for target, local in expected.items():
+        installed = {i['id'] for i in items if i['defaultEnabled'] and target in i['sdks']}
+        assert installed == local | {'tuyaopen-cloud'}, target
+    assert not any(i['defaultEnabled'] for i in items if i['surface'] == 'miniapp')
 
 
 def test_refuses_repository_and_ancestors():

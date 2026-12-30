@@ -8,12 +8,14 @@ import shutil
 
 REPO = Path(__file__).resolve().parent.parent
 RETIRED = {'tuyaopen-start', 'tuyaopen-embedded', 'tuyaopen-skill-maker', 'iot-product-workflow', 'miniapp-development-workflow', 'tuyaopen-workflow-embedded-dev'}
-BASE = {'tuyaopen-embedded-' + x for x in ['env-setup','project','build','flash','cli-debug']}
+SDK = {'tuyaopen-embedded-' + x for x in (
+    'env-setup', 'project', 'build', 'flash', 'cli-debug', 'hardware', 'device-auth')}
 CORE = {'tuyaopen-core-project', 'tuyaopen-core-development'}
 RELEASE = 'tuyaopen-miniapp-release'
 REMOTE_ACTIONS = {'miniapp.upload', 'miniapp.review.submit', 'miniapp.release.publish',
                   'miniapp.binding.candidates.list', 'miniapp.binding.bind'}
 TUYAOS = {'tuyaos-build', 'tuyaos-hardware-vibe-coding'}
+DEFAULTS = SDK | CORE | TUYAOS | {'tuyaopen-cloud'}
 # A CLI group describes coverage. It does not select an operation.
 PORTS = ('Enumerate ports without choosing a target', 'firmware list-ports')
 SHORTCUTS = {
@@ -65,7 +67,7 @@ def task_metadata(original, roles, release=False):
     item = json.loads(json.dumps(original))
     sid = RELEASE if release else item['id']
     item['sdks'] = item.get('sdks', ['tuyaopen'])
-    item['defaultEnabled'] = sid in BASE | TUYAOS | CORE
+    item['defaultEnabled'] = sid in DEFAULTS
     item['summary'] = item['whenToUse'] = roles[sid]
     item.pop('requires', None)
     item.pop('related', None)
@@ -293,11 +295,13 @@ def build(output):
     items.sort(key=lambda item: item['order'])
     source['items']=items
     source['profile']='tasks-v3'
+    # Pin the profile revision so repeat builds produce identical catalogue metadata.
+    source['publishedAt'] = '2026-12-30T01:11:15Z'
     source['consumerRequirements']=['effective-skill-resolution','safe-retirement','host-skill-discovery']
     (output/'skills/index.json').write_text(json.dumps(source,ensure_ascii=False,indent=2)+'\n')
     registry=json.loads((REPO/'registry.json').read_text())
     major, minor, _ = map(int, registry['manifests']['skills']['version'].split('.'))
-    registry['manifests']['skills']['version'] = f'{major}.{minor+2}.0'
+    registry['manifests']['skills']['version'] = f'{major}.{minor+2}.1'
     for name in ('boards-and-chips', 'demos', 'platforms', 'miniapp-templates'):
         if (REPO/name).is_dir():
             shutil.copytree(REPO/name, output/name)
