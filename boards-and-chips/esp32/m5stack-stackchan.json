@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "boardSymbol": "M5STACK_STACKCHAN",
+  "memory": {
+    "flashBytes": 16777216,
+    "psramBytes": 8388608
+  },
+  "peripheralPatterns": {
+    "display": [
+      {
+        "id": "display",
+        "name": {
+          "en": "2-inch IPS LCD",
+          "zh-CN": "2 英寸 IPS 液晶屏"
+        },
+        "model": "ILI9342C / ILI9342E",
+        "interface": "SPI",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "SPI": [
+            {
+              "role": "sck",
+              "gpio": 36
+            },
+            {
+              "role": "mosi",
+              "gpio": 37
+            },
+            {
+              "role": "cs",
+              "gpio": 3
+            },
+            {
+              "role": "dc",
+              "gpio": 35
+            }
+          ]
+        },
+        "width": 320,
+        "height": 240,
+        "pixelFormat": "RGB565",
+        "note": {
+          "en": "AW9523B P1.1 controls reset. AXP2101 DLDO1 controls brightness. GPIO35 is shared with SD MISO.",
+          "zh-CN": "AW9523B P1.1 控制复位，AXP2101 DLDO1 调节背光。GPIO35 与 SD 卡 MISO 共用。"
+        }
+      }
+    ],
+    "touchpad": [
+      {
+        "id": "touchpad",
+        "name": {
+          "en": "Capacitive touchscreen",
+          "zh-CN": "电容触摸屏"
+        },
+        "model": "FT5x06",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 56,
+        "xMax": 320,
+        "yMax": 240,
+        "swapXY": false,
+        "mirrorX": false,
+        "mirrorY": false
+      },
+      {
+        "id": "head-touch",
+        "name": {
+          "en": "Three head touch zones",
+          "zh-CN": "头顶三段触摸"
+        },
+        "model": "SI12T",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 104,
+        "note": {
+          "en": "Three independent intensity values from 0 to 3.",
+          "zh-CN": "三个区域的触摸强度分别为 0 至 3。"
+        }
+      }
+    ],
+    "audio": [
+      {
+        "id": "audio",
+        "name": {
+          "en": "Dual microphones and speaker",
+          "zh-CN": "双麦克风与扬声器"
+        },
+        "model": "ES7210 + AW88298",
+        "interface": "I2S",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2S": [
+            {
+              "role": "mclk",
+              "gpio": 0
+            },
+            {
+              "role": "bck",
+              "gpio": 34
+            },
+            {
+              "role": "ws",
+              "gpio": 33
+            },
+            {
+              "role": "din",
+              "gpio": 14
+            },
+            {
+              "role": "dout",
+              "gpio": 13
+            }
+          ]
+        },
+        "port": 1,
+        "note": {
+          "en": "16 kHz PCM16. I2C0 controls the ADC at 0x40 and amplifier at 0x36.",
+          "zh-CN": "16 kHz PCM16。I2C0 上的 ADC 地址为 0x40，功放地址为 0x36。"
+        }
+      }
+    ],
+    "camera": [
+      {
+        "id": "camera",
+        "name": {
+          "en": "VGA camera",
+          "zh-CN": "VGA 摄像头"
+        },
+        "model": "GC0308",
+        "interface": "DVP",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "DVP": [
+            {
+              "role": "pclk",
+              "gpio": 45
+            },
+            {
+              "role": "vsync",
+              "gpio": 46
+            },
+            {
+              "role": "hsync",
+              "gpio": 38
+            },
+            {
+              "role": "i2c_scl",
+              "gpio": 11
+            },
+            {
+              "role": "i2c_sda",
+              "gpio": 12
+            },
+            {
+              "role": "d0",
+              "gpio": 39
+            },
+            {
+              "role": "d1",
+              "gpio": 40
+            },
+            {
+              "role": "d2",
+              "gpio": 41
+            },
+            {
+              "role": "d3",
+              "gpio": 42
+            },
+            {
+              "role": "d4",
+              "gpio": 15
+            },
+            {
+              "role": "d5",
+              "gpio": 16
+            },
+            {
+              "role": "d6",
+              "gpio": 48
+            },
+            {
+              "role": "d7",
+              "gpio": 47
+            }
+          ]
+        },
+        "address": 33,
+        "note": {
+          "en": "The self-test captures 320 × 240 YUV422 frames.",
+          "zh-CN": "自检使用 320 × 240 YUV422 帧。"
+        }
+      }
+    ],
+    "imu": [
+      {
+        "id": "imu",
+        "name": {
+          "en": "Accelerometer, gyroscope and magnetometer",
+          "zh-CN": "加速度、陀螺仪与磁力计"
+        },
+        "model": "BMI270 + BMM150",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 105,
+        "axes": 9,
+        "note": {
+          "en": "BMM150 at 0x10 is on the BMI270 auxiliary bus. SI12T occupies 0x68.",
+          "zh-CN": "BMM150 位于 BMI270 辅助总线，地址 0x10。主总线 0x68 为 SI12T。"
+        }
+      }
+    ],
+    "sensor": [
+      {
+        "id": "light",
+        "name": {
+          "en": "Ambient light and proximity",
+          "zh-CN": "环境光与接近传感器"
+        },
+        "model": "LTR-553ALS-WA",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 35
+      },
+      {
+        "id": "bus-voltage",
+        "name": {
+          "en": "Bus voltage",
+          "zh-CN": "总线电压"
+        },
+        "model": "INA226",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 65
+      }
+    ],
+    "pmic": [
+      {
+        "id": "power",
+        "name": {
+          "en": "Battery and backlight power",
+          "zh-CN": "电池与背光电源管理"
+        },
+        "model": "AXP2101",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 52
+      }
+    ],
+    "rtc": [
+      {
+        "id": "rtc",
+        "name": {
+          "en": "Real-time clock",
+          "zh-CN": "实时时钟"
+        },
+        "model": "BM8563",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 81
+      }
+    ],
+    "io-expander": [
+      {
+        "id": "io-expander-aw9523",
+        "name": {
+          "en": "CoreS3 I/O expander",
+          "zh-CN": "CoreS3 IO 扩展器"
+        },
+        "model": "AW9523B",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 88
+      },
+      {
+        "id": "base-io",
+        "name": {
+          "en": "Base and 12 RGB LEDs",
+          "zh-CN": "底座与 12 颗 RGB 灯"
+        },
+        "model": "PY32",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 111,
+        "note": {
+          "en": "Pin 0 switches servo power. Pin 13 drives 12 RGB LEDs via the expander.",
+          "zh-CN": "扩展器 0 脚控制舵机电源，13 脚驱动 12 颗 RGB 灯。"
+        }
+      }
+    ],
+    "servo": [
+      {
+        "id": "servo",
+        "name": {
+          "en": "Yaw and pitch servos",
+          "zh-CN": "水平与俯仰反馈舵机"
+        },
+        "model": "SCSCL",
+        "interface": "UART",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "UART": [
+            {
+              "role": "tx",
+              "gpio": 6
+            },
+            {
+              "role": "rx",
+              "gpio": 7
+            }
+          ]
+        },
+        "port": 1,
+        "note": {
+          "en": "1 Mbps, yaw ID 1 and pitch ID 2. Keep the head clear during self-test.",
+          "zh-CN": "速率 1 Mbps，水平轴 ID 1，俯仰轴 ID 2。自检时请保持头部周围无遮挡。"
+        }
+      }
+    ],
+    "ir": [
+      {
+        "id": "ir",
+        "name": {
+          "en": "Infrared transceiver",
+          "zh-CN": "红外收发"
+        },
+        "model": "38 kHz",
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "tx",
+              "gpio": 5
+            },
+            {
+              "role": "rx",
+              "gpio": 10
+            }
+          ]
+        }
+      }
+    ],
+    "nfc": [
+      {
+        "id": "nfc",
+        "name": {
+          "en": "NFC controller",
+          "zh-CN": "NFC 控制器"
+        },
+        "model": "ST25R3916",
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 11
+            },
+            {
+              "role": "sda",
+              "gpio": 12
+            }
+          ]
+        },
+        "port": 0,
+        "address": 80,
+        "note": {
+          "en": "The BSP exposes registers. Self-test checks chip identity only.",
+          "zh-CN": "BSP 提供寄存器接口，自检仅读取芯片标识。"
+        }
+      }
+    ],
+    "sd-card": [
+      {
+        "id": "sd-card",
+        "name": {
+          "en": "microSD slot",
+          "zh-CN": "microSD 卡槽"
+        },
+        "model": "microSD",
+        "interface": "SPI",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "SPI": [
+            {
+              "role": "sck",
+              "gpio": 36
+            },
+            {
+              "role": "mosi",
+              "gpio": 37
+            },
+            {
+              "role": "miso",
+              "gpio": 35
+            },
+            {
+              "role": "cs",
+              "gpio": 4
+            }
+          ]
+        },
+        "note": {
+          "en": "Pause display updates while the card is mounted.",
+          "zh-CN": "挂载期间暂停屏幕刷新。"
+        }
+      }
+    ]
+  },
+  "links": {
+    "datasheet": "https://docs.m5stack.com/en/StackChan",
+    "productPage": "https://shop.m5stack.com/products/stackchan-kawaii-co-created-open-source-ai-desktop-robot",
+    "imageSource": "https://shop.m5stack.com/products/stackchan-kawaii-co-created-open-source-ai-desktop-robot"
+  },
+  "source": {
+    "repo": "https://github.com/tuya/TuyaOpen/tree/master/boards/ESP32/M5STACK_STACKCHAN"
+  }
+}
