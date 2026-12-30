@@ -13,9 +13,10 @@ Use an absent or empty output directory. Keep the result on a separately selecte
 
 To prepare a complete versioned release locally, use `scripts/prepare-task-skills-release.py`
 with an absent output directory outside this repository, a release version,
-and explicit `--min-ide-version` / `--max-ide-version` bounds. The minimum
-must be the first released IDE that actually supports task discovery and safe
-retirement; the packager cannot infer that version. It emits `manifests.tar.gz`
+and explicit `--min-ide-version` / `--max-ide-version` bounds. The packager rejects
+a minimum below `ideSupport.minVersion` in the repository's `release-metadata.json`.
+Raise it further if the first released IDE supporting task discovery and safe
+retirement is newer. The packager emits `manifests.tar.gz`
 and a matching `release.json`, without publishing either asset or changing the
 legacy feed. Verify both products and the standalone CLI separately before
 publishing. The existing release workflow updates the shared latest feed, so

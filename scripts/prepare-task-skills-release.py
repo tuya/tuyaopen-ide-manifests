@@ -12,12 +12,15 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from release_contract import build_release_manifest, validate_ide_support, validate_version, write_release_manifest
+from release_contract import (
+    build_release_manifest,
+    load_ide_support,
+    validate_ide_support,
+    validate_version,
+    write_release_manifest,
+)
 
 REPO = Path(__file__).resolve().parents[1]
-# IDE v1.0.1 still requires tuyaopen-start, as verified against its tagged
-# client in the compatibility matrix. Future compatible versions must be newer.
-LAST_KNOWN_INCOMPATIBLE_IDE = (1, 0, 1)
 
 
 def main() -> None:
@@ -29,8 +32,9 @@ def main() -> None:
     args = parser.parse_args()
     validate_version(args.version, 'version')
     support = validate_ide_support({'minVersion': args.min_ide_version, 'maxVersionExclusive': args.max_ide_version})
-    if tuple(map(int, support['minVersion'].split('.'))) <= LAST_KNOWN_INCOMPATIBLE_IDE:
-        raise ValueError('minimum IDE version must be newer than 1.0.1, which still requires tuyaopen-start')
+    minimum = load_ide_support()['minVersion']
+    if tuple(map(int, support['minVersion'].split('.'))) < tuple(map(int, minimum.split('.'))):
+        parser.error(f'--min-ide-version must be at least {minimum} as required by release-metadata.json')
     output = args.output.resolve()
     if output.is_relative_to(REPO.resolve()):
         raise ValueError('output must be outside the manifests source tree')
