@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "peripheralPatterns": {
+    "display": [
+      {
+        "id": "display",
+        "model": "JD9855",
+        "name": {
+          "en": "360x360 Round QSPI LCD",
+          "zh-CN": "360×360 圆形 QSPI 屏"
+        },
+        "interface": "QSPI",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "width": 360,
+        "height": 360,
+        "pixelFormat": "RGB565",
+        "backlight": "PWM",
+        "pins": {
+          "QSPI": [
+            {
+              "role": "sck",
+              "gpio": 22
+            },
+            {
+              "role": "cs",
+              "gpio": 23
+            },
+            {
+              "role": "sio0",
+              "gpio": 24
+            },
+            {
+              "role": "sio1",
+              "gpio": 25
+            },
+            {
+              "role": "sio2",
+              "gpio": 26
+            },
+            {
+              "role": "sio3",
+              "gpio": 27
+            },
+            {
+              "role": "rst",
+              "gpio": 50
+            },
+            {
+              "role": "te",
+              "gpio": 52
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "QSPI0 at 80 MHz, RGB565, 360x360. CLK=P22, CS=P23, D0-D3=P24-P27, RST=P50, TE=P52; backlight LEDA=P34 (PWM3, 1000 Hz). Pins match schematic A100 Demo REV001 and board_com_api.h. Config symbol: TUWEI_T5AI_A100_LCD_JD9855 (default y).",
+          "zh-CN": "QSPI0，80 MHz，RGB565，360×360。CLK=P22，CS=P23，D0-D3=P24-P27，RST=P50，TE=P52；背光 LEDA=P34（PWM3，1000 Hz）。引脚与原理图 A100 Demo REV001 及 board_com_api.h 一致。配置符号：TUWEI_T5AI_A100_LCD_JD9855（默认 y）。"
+        }
+      }
+    ],
+    "touchpad": [
+      {
+        "id": "touchpad",
+        "model": "CST816X",
+        "name": {
+          "en": "Capacitive Touch",
+          "zh-CN": "电容触控"
+        },
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 20
+            },
+            {
+              "role": "sda",
+              "gpio": 21
+            },
+            {
+              "role": "rst",
+              "gpio": 48
+            },
+            {
+              "role": "int",
+              "gpio": 49
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "I2C0. Single-point touch controller; the driver polls CST816X independently (intr_pin = TUYA_GPIO_NUM_MAX), so INT=P49 is not used as an IRQ.",
+          "zh-CN": "I2C0，单点触控。驱动采用独立轮询方式（intr_pin = TUYA_GPIO_NUM_MAX），INT=P49 未作为中断使用。"
+        }
+      }
+    ],
+    "imu": [
+      {
+        "id": "imu",
+        "model": "SC7A20H",
+        "name": {
+          "en": "3-Axis Accelerometer",
+          "zh-CN": "三轴加速度计"
+        },
+        "axes": 3,
+        "interface": "I2C",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "I2C": [
+            {
+              "role": "scl",
+              "gpio": 42
+            },
+            {
+              "role": "sda",
+              "gpio": 43
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "I2C1 (SC7A20_I2C_ADDR_SA0_HIGH), 50 Hz / 2G. Probed lazily so an absent sensor does not block startup. Config symbol: ENABLE_IMU_SC7A20. Interrupt INT1=P44 per schematic.",
+          "zh-CN": "I2C1（SC7A20_I2C_ADDR_SA0_HIGH），50 Hz / 2G。懒加载探测，传感器不存在时不会阻塞启动。 配置符号：ENABLE_IMU_SC7A20。 中断 INT1=P44（原理图）。"
+        }
+      }
+    ],
+    "audio": [
+      {
+        "id": "audio",
+        "name": {
+          "en": "Audio",
+          "zh-CN": "音频"
+        },
+        "interface": "INTERNAL",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "INTERNAL": [
+            {
+              "role": "spk_en",
+              "gpio": 8,
+              "activeLevel": "low"
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "T5AI internal audio codec with AEC enabled; speaker enable P8 active low, 16 kHz / 16-bit mono.",
+          "zh-CN": "T5AI 内置音频编解码器，默认启用 AEC；功放使能 P8 低有效，16 kHz / 16-bit 单声道。"
+        }
+      }
+    ],
+    "button": [
+      {
+        "id": "button-power",
+        "name": {
+          "en": "Power Key",
+          "zh-CN": "电源键"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 46,
+              "activeLevel": "high"
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "Active high (pressed=HIGH, released=LOW), internal pull-up.",
+          "zh-CN": "高有效（按下为高、松开为低），内部上拉。"
+        }
+      },
+      {
+        "id": "button-ai",
+        "name": {
+          "en": "AI Key",
+          "zh-CN": "AI 按键"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "btn",
+              "gpio": 47,
+              "activeLevel": "high"
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "Active high (pressed=HIGH, released=LOW), internal pull-up.",
+          "zh-CN": "高有效（按下为高、松开为低），内部上拉。"
+        }
+      }
+    ],
+    "power": [
+      {
+        "id": "power",
+        "name": {
+          "en": "Battery Management",
+          "zh-CN": "电池管理"
+        },
+        "interface": "GPIO",
+        "mounting": "onboard",
+        "pinLocked": true,
+        "pins": {
+          "GPIO": [
+            {
+              "role": "bat_adc",
+              "gpio": 12
+            },
+            {
+              "role": "sys_en",
+              "gpio": 14
+            },
+            {
+              "role": "bat_chg",
+              "gpio": 53
+            }
+          ]
+        },
+        "kconfig": null,
+        "note": {
+          "en": "Battery voltage via ADC14 on GPIO12 with 3M/1M divider (3519-4169 mV OCV curve). P14 high enables battery path; CHRG=P53 and STDBY=P54 are active low. Enabled by CONFIG_ENABLE_POWER.",
+          "zh-CN": "GPIO12 / ADC14 经 3M/1M 分压采样电池电压（OCV 曲线 3519-4169 mV）。P14 拉高使能电池供电；CHRG=P53、STDBY=P54 低有效。由 CONFIG_ENABLE_POWER 开启。"
+        }
+      }
+    ]
+  },
+  "links": {
+    "schematic": "https://images.tuyacn.com/content-platform/hestia/1798595122af69e46eb4b.pdf",
+    "datasheet": {
+      "en": null,
+      "zh-CN": "https://images.tuyacn.com/content-platform/hestia/179859509566e76b49feb.pdf"
+    },
+    "productPage": null
+  },
+  "boardSymbol": "TUWEI_T5AI_A100",
+  "source": {
+    "repo": "https://github.com/tuya/TuyaOpen/tree/master/boards/T5AI/TUWEI_T5AI_A100"
+  },
+  "memory": {
+    "flashBytes": 8388608,
+    "psramBytes": 16777216
+  },
+  "expansionPins": []
+}
