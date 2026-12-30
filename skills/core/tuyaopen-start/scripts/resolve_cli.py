@@ -44,7 +44,7 @@ def resolve_cli():
     Returns:
         dict with keys:
             - ok: bool
-            - type: str ("env" | "path" | "wrapper" | "extension" | "npm")
+            - type: str ("env" | "path" | "release" | "wrapper" | "extension" | "npm")
             - command: list of strings to run (e.g. ['node', '/path/to/cli.js'] or ['/path/to/tuyaopen-cli'])
             - executable: str path to the target executable / script
             - version: str or None
@@ -78,6 +78,16 @@ def resolve_cli():
             "executable": cli_on_path,
             "node": node_path,
             "details": {"source": "PATH"},
+        }
+
+    # The installer may have finished before the terminal refreshed PATH.
+    launcher = "tuyaopen-cli.cmd" if sys.platform == "win32" else "tuyaopen-cli"
+    installed = os.path.expanduser(os.path.join("~", ".tuya-emb", "bin", launcher))
+    if os.path.isfile(installed) and os.access(installed, os.X_OK):
+        return {
+            "ok": True, "type": "release", "command": [installed],
+            "executable": installed, "node": node_path,
+            "details": {"source": "global release"},
         }
 
     # 3. Search upward from cwd for IDE-generated project wrapper / pointer
@@ -166,10 +176,40 @@ def resolve_cli():
         "error": "TuyaOpen CLI not found in environment, PATH, project wrapper, or extensions.",
         "remediation": [
             "1. Open this project in TuyaOpen IDE once to auto-generate the .tuyaopen/ide/bin wrapper",
-            "2. Or install globally: npm i -g @tuya/tuyaopen-cli --registry https://registry-npm.tuya-inc.top/",
+            "2. Install or upgrade from https://github.com/tuya/tuyaopen-ide/releases/tag/global",
             "3. Or set environment variable TUYAOPEN_CLI_PATH=/path/to/cli.js",
         ],
     }
+
+
+# A global launcher verifies its own files before entering the CLI. On a
+# busy host that can take longer than the old five-second probe deadline.
+VERSION_TIMEOUT_SECONDS = 30
+
+
+def probe_version(result):
+    """Keep discovery separate from actual execution of the selected launcher."""
+    result["version"] = "unknown"
+    try:
+        output = subprocess.check_output(
+            result["command"] + ["--version", "--json"],
+            timeout=VERSION_TIMEOUT_SECONDS, encoding="utf-8",
+            stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        payload = json.loads(output)
+        if not isinstance(payload, dict) or payload.get("ok") is False:
+            raise ValueError("Invalid version response")
+        data = payload.get("data")
+        version = payload.get("version") or (data.get("version") if isinstance(data, dict) else None)
+        if not isinstance(version, str) or not version.strip():
+            raise ValueError("Missing version")
+        result["version"] = version.strip()
+    except subprocess.TimeoutExpired:
+        result["versionError"] = "timeout"
+    except (OSError, subprocess.CalledProcessError):
+        result["versionError"] = "launch_failed"
+    except ValueError:
+        result["versionError"] = "invalid_response"
 
 
 def main():
@@ -178,13 +218,7 @@ def main():
     # If asking for detection info
     if len(sys.argv) > 1 and sys.argv[1] in ("--info", "--json", "-j"):
         if res.get("ok"):
-            # Probe version
-            try:
-                ver_out = subprocess.check_output(res["command"] + ["--version", "--json"], text=True, timeout=5)
-                vdata = json.loads(ver_out)
-                res["version"] = vdata.get("version") or vdata.get("data", {}).get("version")
-            except Exception:
-                res["version"] = "unknown"
+            probe_version(res)
         print(json.dumps(res, indent=2, ensure_ascii=False))
         sys.exit(0 if res.get("ok") else 1)
 
@@ -214,7 +248,7 @@ def main():
             proc = subprocess.run(cmd)
             sys.exit(proc.returncode)
     except Exception as e:
-        sys.stderr.write(f"Failed to execute {cmd}: {e}\n")
+        sys.stderr.write(f"CLI launch failed ({type(e).__name__}). Check the selected launcher.\n")
         sys.exit(1)
 
 

@@ -68,11 +68,16 @@ def build(output):
                     dest = target/relative
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f,dest)
-                migration.append({'from':str(f.relative_to(REPO)), 'to':str(dest.relative_to(output))})
+                migration.append({'from':f.relative_to(REPO).as_posix(), 'to':dest.relative_to(output).as_posix()})
         if sid == 'tuyaopen-embedded-env-setup':
             dest = target/'scripts/resolve_cli.py';dest.parent.mkdir(exist_ok=True)
             shutil.copy2(REPO/'skills/core/tuyaopen-start/scripts/resolve_cli.py',dest)
-            migration.append({'from':'skills/core/tuyaopen-start/scripts/resolve_cli.py','to':str(dest.relative_to(output))})
+            migration.append({'from':'skills/core/tuyaopen-start/scripts/resolve_cli.py','to':dest.relative_to(output).as_posix()})
+            guide = REPO/'skills/core/tuyaopen-start/references/STANDALONE_WORKFLOW.md'
+            dest = target/'references'/guide.name
+            dest.parent.mkdir(exist_ok=True)
+            shutil.copy2(guide, dest)
+            migration.append({'from': guide.relative_to(REPO).as_posix(), 'to': dest.relative_to(output).as_posix()})
         if sid == 'tuyaopen-embedded-build':
             for name in ['CONFIG_CLI.md','TOS_COMMANDS.md']:
                 shutil.copy2(REPO/'skills/embedded/tuyaopen-embedded-project/references'/name,target/'references'/name)
@@ -144,7 +149,7 @@ def build(output):
         for f in sorted((REPO/entry['source']['localPath']).rglob('*')):
             if not f.is_file() or '__pycache__' in f.parts or f.suffix == '.pyc':
                 continue
-            relative = str(f.relative_to(REPO))
+            relative = f.relative_to(REPO).as_posix()
             seen.add(relative)
             if relative in migrated:
                 continue

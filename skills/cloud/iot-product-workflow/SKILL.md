@@ -4,7 +4,7 @@ description: 'Shared product-development workflow for TuyaOpen and TuyaOS, cover
 license: Apache-2.0
 compatibility: An authenticated IDE session with an open project context
 metadata:
-  version: 2.2.3
+  version: 2.2.4
   owner: cloud-team
   deprecated: false
 ---
@@ -17,6 +17,10 @@ credentials, product line, workspace and project context; the skill supplies
 only capability IDs and typed input.
 
 ## No `tuyaopen-cli` CLI coverage
+
+For a standalone TuyaOpen shell session, use the standalone workflow reference
+in the TuyaOpen start skill. Keep this shared workflow on the IDE's Broker.
+If a tool is missing, report the missing capability before any platform change.
 
 This shared workflow is executed through IDE Agent Tools and Broker
 capabilities; it has no direct command-line coverage.

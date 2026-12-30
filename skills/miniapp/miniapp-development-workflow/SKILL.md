@@ -4,7 +4,7 @@ description: 'Shared MiniApp 小程序 and 面板 development and release workfl
 license: Apache-2.0
 compatibility: An authenticated IDE session with an open MiniApp project
 metadata:
-  version: 2.7.5
+  version: 2.7.6
   owner: miniapp-team
   deprecated: false
 ---
@@ -16,6 +16,10 @@ execution through the Capability Broker; there is no shell or product-line
 specific command syntax in this skill.
 
 ## No `tuyaopen-cli` CLI coverage
+
+For a standalone TuyaOpen shell session, use the standalone workflow reference
+in the TuyaOpen start skill. Keep this shared workflow on the IDE's Broker.
+If a tool is missing, report the missing capability before any platform change.
 
 This payload's executable vocabulary is Broker capabilities only — it
 deliberately publishes no shell commands. The executable CLI route lives in

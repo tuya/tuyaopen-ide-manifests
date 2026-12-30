@@ -4,7 +4,7 @@ description: 'Use the IDE Agent Tool Broker for Tuya Developer Platform product 
 license: Apache-2.0
 compatibility: Authenticated IDE platform account and an open project context
 metadata:
-  version: 1.8.4
+  version: 1.8.5
   owner: cloud-team
   deprecated: false
 ---
@@ -17,6 +17,10 @@ read or inject credentials. The Host supplies the authenticated caller and
 project context.
 
 ## No `tuyaopen-cli` CLI coverage
+
+For a standalone TuyaOpen shell session, use the standalone workflow reference
+in the TuyaOpen start skill. Keep this shared workflow on the IDE's Broker.
+If a tool is missing, report the missing capability before any platform change.
 
 The shared payload is executed through IDE Agent Tools and Broker capabilities;
 it has no direct command-line coverage.

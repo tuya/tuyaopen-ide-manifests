@@ -1,5 +1,7 @@
 # SDK and host environment
 
+For a standalone TuyaOpen CLI use the [global release](https://github.com/tuya/tuyaopen-ide/releases/tag/global) for installation and upgrades. Check the active version and follow the [standalone workflow](references/STANDALONE_WORKFLOW.md) for cloud and panel tasks.
+
 Use for SDK acquisition, toolchain setup and host diagnostics. Do not diagnose a running device here.
 
 1. Use the project wrapper/explicit CLI entry or the resolver in `scripts/resolve_cli.py`. Resolve an absolute entry before changing directories. Never require the CLI to locate itself.

@@ -11,7 +11,7 @@ compatibility: tuyaopen CLI, either form — see skill `tuyaopen-start` § 1 (fo
   TuyaOpen environment activated (export.sh / export.ps1 / export.bat) — only needed for the `tos.py`-direct path;
   `tuyaopen-cli firmware build/clean` self-activates; cmake >= 3.28, ninja >= 1.6
 metadata:
-  version: 1.1.4
+  version: 1.1.5
   owner: embedded-team
   deprecated: false
   min-cli-version: 0.1.0-beta.17
@@ -84,6 +84,16 @@ skill `tuyaopen-start` § 7.
 > the TuyaOpen SDK root (`$OPEN_SDK_ROOT` on Linux/macOS/PowerShell,
 > `%OPEN_SDK_ROOT%` on Windows CMD). Activate the environment first — see
 > the `tuyaopen-start` routing table.
+
+## SDK and target checks
+
+Confirm the configured target and the actual SDK root. A first build may fetch
+platform tools. Allow time for initialization, for example
+`tuyaopen-cli firmware build --sdk-root "/absolute/path/TuyaOpenSDK" --timeout 1800`.
+For Ubuntu/Linux inspect the resulting ELF architecture and executable path.
+Run it only in the intended environment. For MCU targets identify the correct
+board and flash image before proposing a device write. A successful build alone
+says nothing about device state.
 
 ## Project Locations
 

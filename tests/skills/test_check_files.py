@@ -19,9 +19,16 @@ def test_missing_file_and_symlink_escape_are_rejected(tmp_path):
     app.mkdir()
     outside = tmp_path / 'outside.c'
     outside.write_text('int value;')
-    (app / 'escape.c').symlink_to(outside)
+    if os.name == 'nt':
+        # Directory junctions exercise the same escape without developer mode.
+        import _winapi
+        _winapi.CreateJunction(str(tmp_path), str(app / 'escape'))
+        escaped = 'escape/outside.c'
+    else:
+        (app / 'escape.c').symlink_to(outside)
+        escaped = 'escape.c'
     with pytest.raises(ValueError, match='outside project root'):
-        check_files.checked_files(app.resolve(), ['escape.c'])
+        check_files.checked_files(app.resolve(), [escaped])
     with pytest.raises(ValueError, match='does not exist'):
         check_files.checked_files(app.resolve(), ['missing.c'])
 
