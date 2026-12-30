@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "boardsAndChips",
-  "publishedAt": "2026-12-23T09:44:58Z",
+  "publishedAt": "2026-12-30T02:59:18Z",
   "items": [
     {
       "id": "tuya-t5-e1",
@@ -2531,6 +2531,42 @@
         "display",
         "camera"
       ],
+      "sdks": [
+        "tuyaopen"
+      ]
+    },
+    {
+      "id": "tuwei-t5ai-a100",
+      "name": {
+        "en": "TUWEI T5AI A100",
+        "zh-CN": "图为创新 T5 A100开发板"
+      },
+      "platformId": "t5ai",
+      "variantId": "t5ai",
+      "manufacturer": {
+        "en": "TUWEI",
+        "zh-CN": "图为创新"
+      },
+      "summary": {
+        "en": "Round-screen AI voice companion board based on T5AI, with a 360x360 JD9855 QSPI display and CST816X touch, SC7A20H accelerometer, onboard audio codec with AEC, power/AI buttons on GPIO46/47 and battery management.",
+        "zh-CN": "基于 T5AI 的圆屏 AI 语音陪伴开发板，板载 360×360 JD9855 QSPI 圆形触摸屏（CST816X）、SC7A20H 加速度传感器、带 AEC 的板载音频编解码器、GPIO46/47 电源键与 AI 按键，以及电池电源管理。"
+      },
+      "tags": [
+        "wifi",
+        "ble",
+        "ai",
+        "display",
+        "touch",
+        "audio",
+        "imu",
+        "battery",
+        "button"
+      ],
+      "image": {
+        "url": "images/tuwei-t5ai-a100/tuwei-t5ai-a100.jpg"
+      },
+      "detailUrl": "boards-and-chips/t5ai/tuwei-t5ai-a100.json",
+      "published": true,
       "sdks": [
         "tuyaopen"
       ]
