@@ -14,8 +14,8 @@
         {
           "file": "T5AI_OTTO_LCD_ST7789.config",
           "name": {
-            "en": "ST7789 LCD",
-            "zh-CN": "ST7789 LCD 屏"
+            "en": "Classic OTTO",
+            "zh-CN": "经典OTTO"
           },
           "peripherals": [
             "audio",
@@ -25,8 +25,8 @@
         {
           "file": "T5AI_OTTO_LCD_ST7735S.config",
           "name": {
-            "en": "ST7735S LCD",
-            "zh-CN": "ST7735S LCD 屏"
+            "en": "ST7735S Dual-Screen Yellow Duck",
+            "zh-CN": "ST7735S 双屏小黄鸭"
           },
           "peripherals": [
             "audio",
@@ -34,21 +34,10 @@
           ]
         },
         {
-          "file": "T5AI_OTTO_LCD_GC9D01.config",
-          "name": {
-            "en": "GC9D01 LCD",
-            "zh-CN": "GC9D01 LCD 屏"
-          },
-          "peripherals": [
-            "audio",
-            "display-2"
-          ]
-        },
-        {
           "file": "T5_OTTO_LCD_ST7789_V1.config",
           "name": {
-            "en": "ST7789 LCD (V1)",
-            "zh-CN": "ST7789 LCD 屏（V1）"
+            "en": "Classic OTTO (Legacy)",
+            "zh-CN": "经典 OTTO（旧版）"
           },
           "peripherals": [
             "audio",

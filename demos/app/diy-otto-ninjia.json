@@ -1,0 +1,48 @@
+{
+  "id": "diy-otto-ninjia",
+  "source": "https://github.com/tuya/TuyaOpen/tree/master/apps/tuya.ai/your_otto_robot",
+  "cloud": {
+    "oemUrl": "https://pbt.tuya.com/s?p=9780d6b5952147d42780bc0a76165f8e&u=82cd20dbda0a87909e1a1404462eac67&t=1",
+    "pid": {
+      "via": "kconfig"
+    }
+  },
+  "configs": [
+    {
+      "board": "t5ai-otto",
+      "options": [
+        {
+          "file": "T5AI_OTTO_LCD_GC9D01.config",
+          "name": {
+            "en": "OTTO Ninjia",
+            "zh-CN": "OTTO Ninjia"
+          },
+          "peripherals": [
+            "audio",
+            "display-2"
+          ]
+        }
+      ]
+    }
+  ],
+  "documentation": {
+    "readme": {
+      "en": "https://github.com/tuya/TuyaOpen/tree/master/apps/tuya.ai/your_otto_robot/README.md",
+      "zh-CN": "https://github.com/tuya/TuyaOpen/tree/master/apps/tuya.ai/your_otto_robot/README_zh.md"
+    }
+  },
+  "drivers": [
+    {
+      "driver": "audio",
+      "level": "required"
+    },
+    {
+      "driver": "display",
+      "level": "required"
+    },
+    {
+      "driver": "button",
+      "level": "optional"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "demos",
-  "publishedAt": "2026-12-23T01:43:12Z",
+  "publishedAt": "2026-12-30T02:59:18Z",
   "items": [
     {
       "id": "ble-ble-central",
@@ -2850,6 +2850,35 @@
       "sdks": [
         "tuyaopen"
       ]
+    },
+    {
+      "id": "diy-otto-ninjia",
+      "type": "app",
+      "name": {
+        "en": "DIY otto Ninjia",
+        "zh-CN": "DIY otto Ninjia"
+      },
+      "summary": {
+        "en": "DIY Otto Ninjia robot built on the open-source Otto humanoid platform, with servo motion and AI voice interaction.",
+        "zh-CN": "基于开源 Otto 人形机器人平台打造的 DIY otto Ninjia，支持舵机动作与 AI 语音交互。"
+      },
+      "tags": [
+        "ai",
+        "robotics",
+        "tuya_cloud"
+      ],
+      "boards": [
+        "t5ai-otto"
+      ],
+      "compatibilityType": "board-specific",
+      "sdks": [
+        "tuyaopen"
+      ],
+      "detailUrl": "demos/app/diy-otto-ninjia.json",
+      "publish": true,
+      "image": {
+        "url": "images/diy-otto-ninjia/diy-otto-ninjia.jpg"
+      }
     }
   ]
 }
