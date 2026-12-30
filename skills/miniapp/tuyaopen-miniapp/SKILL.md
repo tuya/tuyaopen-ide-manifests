@@ -4,7 +4,7 @@ description: 'Use IDE Agent Tools and the Capability Broker for shared MiniApp t
 license: Apache-2.0
 compatibility: An authenticated IDE session with an open TuyaOpen or TuyaOS MiniApp project
 metadata:
-  version: 2.5.3
+  version: 2.5.4
   owner: miniapp-team
   deprecated: false
 ---
@@ -17,6 +17,10 @@ product-specific project-file path. The Host resolves the active product line
 and project before the Agent invokes a capability.
 
 ## No `tuyaopen-cli` CLI coverage
+
+For a standalone TuyaOpen shell session, use the standalone workflow reference
+in the TuyaOpen start skill. Keep this shared workflow on the IDE's Broker.
+If a tool is missing, report the missing capability before any platform change.
 
 This shared payload is executed through IDE Agent Tools and Broker
 capabilities; it has no direct command-line coverage. That statement is about

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "tuyaopen-ide-manifests",
   "description": "Top-level index. IDE fetches this first and uses the URLs below to lazy-load each domain's index.json.",
-  "publishedAt": "2026-12-30T02:59:18Z",
+  "publishedAt": "2026-12-30T03:27:58Z",
   "manifests": {
     "platforms": {
       "url": "platforms/index.json",
@@ -21,7 +21,7 @@
     },
     "skills": {
       "url": "skills/index.json",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "summary": "AI agent skills (Cursor, Claude Code, etc.)"
     }
   }

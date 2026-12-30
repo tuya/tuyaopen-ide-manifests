@@ -1,7 +1,12 @@
-### 1.1 Resolve it first — `tuyaopen-cli` is usually NOT on `PATH`
+### 1.1 Resolve the active CLI
+
+`--info` allows up to 30 seconds for launcher verification. If `version` is
+`unknown`, inspect `versionError` (timeout, launch_failed or invalid_response).
+Run the selected launcher directly with `--version --json` before relying on
+any version-specific feature. Normal forwarded commands have no probe timeout.
 
 **Deterministic Python runner (recommended)**: use the self-contained resolver script in this skill.
-It auto-probes `TUYAOPEN_CLI_PATH` → `PATH` → project wrapper (`.tuyaopen/ide/bin/`) → IDE extensions → global npm packages, and runs transparently across Linux/macOS/Windows without brittle shell-function state:
+It auto-probes `TUYAOPEN_CLI_PATH` → `PATH` → default global release → project wrapper (`.tuyaopen/ide/bin/`) → IDE extensions → global npm packages, and runs transparently across Linux/macOS/Windows without brittle shell-function state:
 
 ```bash
 # Check resolution & CLI version
@@ -17,9 +22,14 @@ python3 .agents/skills/tuyaopen-start/scripts/resolve_cli.py firmware list-ports
 # Define `tuyaopen-cli` for this shell. Run once; then use the skills' examples as written.
 if [ -n "$TUYAOPEN_CLI_PATH" ] && [ -f "$TUYAOPEN_CLI_PATH" ]; then
   _tuyaopen_entry="$TUYAOPEN_CLI_PATH"             # explicit override wins
-  tuyaopen-cli() { node "$_tuyaopen_entry" "$@"; }
+  case "$_tuyaopen_entry" in
+    *.js) tuyaopen-cli() { node "$_tuyaopen_entry" "$@"; } ;;
+    *) tuyaopen-cli() { "$_tuyaopen_entry" "$@"; } ;;
+  esac
 elif command -v tuyaopen-cli >/dev/null 2>&1; then
   :                                                # already on PATH — nothing to do
+elif [ -x "$HOME/.tuya-emb/bin/tuyaopen-cli" ]; then
+  export PATH="$HOME/.tuya-emb/bin:$PATH"
 else                                               # search upward for the IDE-written wrapper
   _d="$PWD"
   while [ "$_d" != "/" ]; do
@@ -45,50 +55,54 @@ Two properties this shape buys, both of which the obvious
   per-command edit and cannot drift out of sync with this recipe.
 
 A shell function lives in **one shell**. If you run each command in a fresh
-shell, re-run this block first, or export `TUYAOPEN_CLI_PATH` once and use
-`node "$TUYAOPEN_CLI_PATH" …` directly.
+shell, re-run this block first or use the full launcher path. Only pass a JavaScript entry to Node.
 
 On Windows the wrapper is `.tuyaopen\ide\bin\tuyaopen-cli.cmd`.
 
-**When the search finds nothing, stop and tell the user** — do not improvise a
-path, and do not fall back to `tos.py` for something the CLI was supposed to
-do. The message they need is:
+If resolution fails, check the installation directory below. For IDE-managed
+projects, opening the project activates its local wrapper under `.tuyaopen/ide/bin/`.
+That wrapper is generated locally and can be absent in a fresh checkout.
 
-> The TuyaOpen CLI wrapper is written by TuyaOpen IDE into
-> `.tuyaopen/ide/bin/` when it opens a TuyaOpen project. Open this project in
-> the IDE once, or set `TUYAOPEN_CLI_PATH` to an `out/cli/cli.js` /
-> `dist/cli/cli.js` you already have.
+### Standalone
 
-Three things about that wrapper are worth knowing, because they decide when
-the search succeeds:
+Use the [global release](https://github.com/tuya/tuyaopen-ide/releases/tag/global)
+or its [Gitee mirror](https://gitee.com/tuya-open/tuyaopen-ide/releases).
+Install only with user approval. Reuse the same command for an approved upgrade.
+The installer selects the host architecture, checks SHA-256 and installs the CLI
+and matching runtime together. Keep a working local pair when declining an update.
+If a matching runtime is unavailable, upgrade the pair before retrying. Never
+copy a newer archive into an older installation or bypass a checksum failure.
 
-- It is written **per project, on IDE activation with that project open** —
-  not at clone time, and not for a project the IDE has never opened.
-- It is in `.gitignore` (`.tuyaopen/ide/`), so it is **never committed**. A
-  fresh clone and a CI checkout have no wrapper and no CLI. That is expected,
-  not a misconfiguration.
-- Inside the IDE's integrated terminal it is also on `PATH`, which is why bare
-  `tuyaopen-cli` works there and nowhere else.
+**Windows x64** — PowerShell, then open a new terminal.
 
-The wrapper resolves the real entry itself, highest priority first:
-`TUYAOPEN_CLI_PATH` → a stable pointer file the IDE rewrites on every
-activation (so it survives extension upgrades) → the path baked in at write
-time. You never need to know which one it picked.
+```powershell
+irm https://github.com/tuya/tuyaopen-ide/releases/download/global/install.ps1 | iex
+Get-Command tuyaopen-cli -All
+```
 
-> **`@tuya/tuyaopen-cli` is not on public npm yet.** The npm package is the
-> intended standalone distribution and the `bin` entry is already `tuyaopen-cli`,
-> but `npm install -g @tuya/tuyaopen-cli` returns 404 on the public registry
-> (re-measured 2026-08-27). The internal beta ships on the company registry
-> instead, and **the command takes no dist-tag suffix** — tnpm cannot move a
-> dist-tag after the fact, so `latest` is the only channel that advances and
-> `@beta` is frozen at `0.1.0-beta.14` (2026-08-28):
->
->     npm i -g @tuya/tuyaopen-cli --registry https://registry-npm.tuya-inc.top/
->
-> An offline tarball (`npm i -g ./tuyaopen-cli-<version>.tgz`) works too. Either
-> install puts `tuyaopen-cli` on `PATH` globally, in which case the search above
-> short-circuits at `command -v` and nothing else here applies. Without one,
-> "on `PATH`" in practice means "an IDE integrated terminal".
+**Linux x64, WSL, macOS Intel or Apple Silicon** — run in the target shell.
+Use the Linux installer inside WSL even on a Windows workstation.
+
+```sh
+curl -fsSL https://github.com/tuya/tuyaopen-ide/releases/download/global/install.sh | sh
+export PATH="$HOME/.tuya-emb/bin:$PATH"
+command -v tuyaopen-cli
+```
+
+For Gitee replace `https://github.com/tuya/` with `https://gitee.com/tuya-open/`.
+Use the installer-reported bin directory if customized. Check for aliases, an old
+npm install or an IDE wrapper shadowing the new command. Keep a PATH change in
+your shell profile only if desired. Run these checks in the new shell.
+
+```sh
+tuyaopen-cli --version
+tuyaopen-cli diag doctor --json
+tuyaopen-cli manifests sync --yes
+tuyaopen-cli skills list --json
+```
+
+The CLI carries its own Node runtime. MiniApp dependency installation and builds
+also require a full Node.js 22+ installation with npm on PATH.
 
 ### 1.1a A wrapper can exist and still be dead — check before you trust it
 
@@ -124,11 +138,11 @@ from whoever reads next.
 
 Two independent builds can answer to the name `tuyaopen-cli`: the **bundled** one
 inside a TuyaOpen IDE install (`<extension>/out/cli/cli.js`), and the
-**standalone** npm package (`dist/cli/cli.js`). They share this contract but
+**standalone** release (`dist/cli/cli.js`). They share this contract but
 not necessarily a version. Don't guess which one a shell has — ask it:
 
 ```bash
-"$TUYAOPEN_CLI" diag doctor --json
+tuyaopen-cli diag doctor --json
 ```
 
 The `cli` block in the response identifies the binary you are actually
@@ -149,7 +163,7 @@ running:
 ```
 
 - `packaging` is `"bundled"` (running from inside an IDE install), `"standalone"`
-  (the npm package), or `"unknown"`.
+  (including the global release), or `"unknown"`.
 - `contractVersion` is the machine-contract version of the `--json` envelope
   and the command schema (see § 2) — an add-only counter, currently `1`.
 - `diag doctor --json` also reports `node`/`git`/`uv`/`python` toolchain
@@ -369,7 +383,7 @@ tuyaopen-cli skills sync [--stream]                # fetch payloads for catalogu
 ```
 
 **Cold start — `skills list` came back `no_manifest_cache`?** Then this machine
-has no catalogue yet (typical right after `npm i -g @tuya/tuyaopen-cli`; the IDE
+has no catalogue yet (typical after the first standalone install; the IDE
 does this for you). The fix is `manifests sync`, **not** `skills sync`:
 
 ```bash

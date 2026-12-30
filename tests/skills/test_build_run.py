@@ -189,6 +189,7 @@ def test_resolve_tuyaopen_prefers_explicit_env_override(monkeypatch, tmp_path):
 
 
 def test_resolve_tuyaopen_falls_back_to_path(monkeypatch, tmp_path):
+    monkeypatch.setenv("USERPROFILE" if os.name == "nt" else "HOME", str(tmp_path))
     monkeypatch.delenv("TUYAOPEN_CLI_PATH", raising=False)
     monkeypatch.setattr(
         build_run.shutil, "which", lambda name: "/usr/local/bin/tuyaopen-cli" if name == "tuyaopen-cli" else None
@@ -197,13 +198,26 @@ def test_resolve_tuyaopen_falls_back_to_path(monkeypatch, tmp_path):
     assert build_run._resolve_tuyaopen() == ["/usr/local/bin/tuyaopen-cli"]
 
 
+def test_release_launcher_without_system_node(monkeypatch, tmp_path):
+    monkeypatch.setenv("USERPROFILE" if os.name == "nt" else "HOME", str(tmp_path))
+    monkeypatch.delenv("TUYAOPEN_CLI_PATH", raising=False)
+    monkeypatch.setattr(build_run.shutil, "which", lambda name: None)
+    launcher = tmp_path / ".tuya-emb" / "bin" / ("tuyaopen-cli.cmd" if os.name == "nt" else "tuyaopen-cli")
+    launcher.parent.mkdir(parents=True)
+    launcher.touch(mode=0o755)
+    assert build_run._resolve_tuyaopen() == [str(launcher)]
+    monkeypatch.setenv("TUYAOPEN_CLI_PATH", str(launcher))
+    assert build_run._resolve_tuyaopen() == [str(launcher)]
+
+
 def test_resolve_tuyaopen_walks_up_to_project_wrapper(monkeypatch, tmp_path):
+    monkeypatch.setenv("USERPROFILE" if os.name == "nt" else "HOME", str(tmp_path))
     monkeypatch.delenv("TUYAOPEN_CLI_PATH", raising=False)
     monkeypatch.setattr(build_run.shutil, "which", lambda name: None)
 
     wrapper_dir = tmp_path / ".tuyaopen" / "ide" / "bin"
     wrapper_dir.mkdir(parents=True)
-    wrapper = wrapper_dir / "tuyaopen-cli"
+    wrapper = wrapper_dir / ("tuyaopen-cli.cmd" if os.name == "nt" else "tuyaopen-cli")
     wrapper.write_text("#!/bin/sh\n")
 
     nested = tmp_path / "source" / "embedded"
@@ -214,6 +228,7 @@ def test_resolve_tuyaopen_walks_up_to_project_wrapper(monkeypatch, tmp_path):
 
 
 def test_resolve_tuyaopen_returns_none_when_nothing_found(monkeypatch, tmp_path):
+    monkeypatch.setenv("USERPROFILE" if os.name == "nt" else "HOME", str(tmp_path))
     monkeypatch.delenv("TUYAOPEN_CLI_PATH", raising=False)
     monkeypatch.setattr(build_run.shutil, "which", lambda name: None)
     monkeypatch.chdir(tmp_path)
