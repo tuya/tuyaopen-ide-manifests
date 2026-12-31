@@ -32,3 +32,12 @@ Keep `id`, third-level directory and frontmatter name equal. `group` selects the
 Resolve project, then global, then catalogue. All files for an execution come from that root/contentHash. Broken higher-priority copies fail explicitly. Retiring a skill requires recorded unmodified hashes for every installed copy; missing proof preserves the copy. An install failure must not trigger retirement.
 
 Run the legacy and generated validators, changed script tests and profile migration tests. Bump skill versions for changed legacy payloads, domain versions for index changes, and publishedAt when publishing. Keep release/versioned-source separation explicit; no new source is automatically published by the generator.
+
+## Skill update notes
+
+For each existing skill version bump, append a `releaseNotes` entry to
+`skills/index.json`. Keep earlier entries so developers skipping a version
+can review all changes. Each entry has a numeric `version` and a `changes`
+object with nonempty `en` and `zh-CN` arrays. Describe the user-visible
+effect of each change. See `miniapp-development-workflow` version 2.7.5.
+The IDE treats a missing history as a version-only update.

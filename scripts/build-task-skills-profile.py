@@ -99,6 +99,15 @@ def task_metadata(original, roles, release=False):
                     triggers=['上传面板', '提审', '发布面板', '绑定面板'])
     if sid in {'tuyaopen-miniapp', RELEASE}:
         item['cli']['reason'] = 'Use the authenticated IDE Broker for the declared actions.'
+    if release:
+        item.pop('releaseNotes', None)
+    else:
+        item.setdefault('releaseNotes', []).append({
+            'version': item['version'], 'changes': {
+                'en': ['The agent can now select this task directly. ' + roles[sid]['en']],
+                'zh-CN': ['支持按任务独立调用。' + roles[sid]['zh-CN']],
+            },
+        })
     return item
 
 
@@ -297,12 +306,12 @@ def build(output):
     source['items']=items
     source['profile']='tasks-v3'
     # Pin the profile revision so repeat builds produce identical catalogue metadata.
-    source['publishedAt'] = '2026-12-30T01:11:15Z'
+    source['publishedAt'] = '2026-12-31T07:45:00Z'
     source['consumerRequirements']=['effective-skill-resolution','safe-retirement','host-skill-discovery']
     (output/'skills/index.json').write_text(json.dumps(source,ensure_ascii=False,indent=2)+'\n')
     registry=json.loads((REPO/'registry.json').read_text())
     major, minor, _ = map(int, registry['manifests']['skills']['version'].split('.'))
-    registry['manifests']['skills']['version'] = f'{major}.{minor+2}.1'
+    registry['manifests']['skills']['version'] = f'{major}.{minor+2}.2'
     for name in ('boards-and-chips', 'demos', 'platforms', 'miniapp-templates'):
         if (REPO/name).is_dir():
             shutil.copytree(REPO/name, output/name)

@@ -149,6 +149,12 @@ def check(base_data, head_data, changed: list, released_data=None) -> list:
         # assume the base version shipped — the strict, pre-existing behaviour.
         base_published = True if released is None else released_version == base_version
 
+        if head_version > base_version:
+            notes = head_item.get('releaseNotes')
+            if not isinstance(notes, list) or not any(isinstance(note, dict) and
+                    note.get('version') == head_item['version'] for note in notes):
+                errors.append(f"item '{item_id}': add releaseNotes for {head_item['version']}")
+
         if head_version < base_version:
             # Undoing a bump that never shipped is legitimate; dropping onto or
             # below a published number would make one version describe two

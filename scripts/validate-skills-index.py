@@ -185,6 +185,25 @@ def check_item(item, index: int, seen_ids: set) -> None:
             f"(numeric parts, no 'v' prefix, no suffix), got {version!r}"
         )
 
+    notes = item.get('releaseNotes', [])
+    seen_versions = set()
+    if not isinstance(notes, list):
+        err(f"{label}: releaseNotes must be an array")
+        notes = []
+    for note in notes:
+        v = note.get('version') if isinstance(note, dict) else None
+        if not is_str(v) or not VERSION_RE.fullmatch(v) or v in seen_versions:
+            err(f"{label}: invalid or duplicate releaseNotes version")
+            continue
+        seen_versions.add(v)
+        if is_str(version) and VERSION_RE.fullmatch(version) and tuple(map(int, v.split('.'))) > tuple(map(int, version.split('.'))):
+            err(f"{label}: releaseNotes version exceeds the current version")
+        changes = note.get('changes')
+        for locale in ('en', 'zh-CN'):
+            lines = changes.get(locale) if isinstance(changes, dict) else None
+            if not isinstance(lines, list) or not lines or not all(is_str(line) for line in lines):
+                err(f"{label}: releaseNotes {v} needs nonempty {locale} changes")
+
     surface = item.get("surface")
     if surface not in SURFACES:
         err(f"{label}: 'surface' must be one of {sorted(SURFACES)}, got {surface!r}")
