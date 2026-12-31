@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "demos",
-  "publishedAt": "2026-12-30T02:59:18Z",
+  "publishedAt": "2026-12-31T04:42:37Z",
   "items": [
     {
       "id": "ble-ble-central",
@@ -603,7 +603,8 @@
       ],
       "boards": [
         "tuya-t5ai-board",
-        "tuya-t5ai-pocket"
+        "tuya-t5ai-pocket",
+        "jieli-ac79-devkitboard"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/multimedia-audio-kws.json",
@@ -671,7 +672,8 @@
       ],
       "boards": [
         "tuya-t5ai-board",
-        "tuya-t5ai-pocket"
+        "tuya-t5ai-pocket",
+        "jieli-ac792n-develop-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/multimedia-audio-player-tts.json",
@@ -739,7 +741,8 @@
       ],
       "boards": [
         "tuya-t5ai-board",
-        "tuya-t5ai-pocket"
+        "tuya-t5ai-pocket",
+        "jieli-ac79-devkitboard"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/multimedia-audio-vad.json",
@@ -810,7 +813,9 @@
         "tuya-t5ai-board",
         "tuya-t5ai-pocket",
         "waveshare-esp32s3-touch-amoled-1-8",
-        "espressif-esp32s31-korvo-1"
+        "espressif-esp32s31-korvo-1",
+        "jieli-ac79-devkitboard",
+        "jieli-ac792n-develop-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/peripherals-audio-codecs.json",
@@ -890,7 +895,8 @@
         "tuya-t5ai-board",
         "tuya-t5ai-pocket",
         "espressif-esp32s31-korvo-1",
-        "atk-t5ai-mini-board"
+        "atk-t5ai-mini-board",
+        "jieli-ac79-devkitboard"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/peripherals-camera-output-display.json",
@@ -966,7 +972,8 @@
         "waveshare-esp32s3-touch-amoled-1-8",
         "waveshare-t5ai-touch-amoled-175",
         "espressif-esp32s31-korvo-1",
-        "atk-t5ai-mini-board"
+        "atk-t5ai-mini-board",
+        "jieli-ac792n-develop-board"
       ],
       "compatibilityType": "board-specific",
       "detailUrl": "demos/example/peripherals-display-fill-color.json",

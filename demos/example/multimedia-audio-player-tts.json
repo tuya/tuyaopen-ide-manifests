@@ -25,6 +25,18 @@
           }
         }
       ]
+    },
+    {
+      "board": "jieli-ac792n-develop-board",
+      "options": [
+        {
+          "file": "JIELI_AC792N_Develop_Board.config",
+          "name": {
+            "en": "JieLi AC792N_Develop_Board",
+            "zh-CN": "杰理 AC792N_Develop_Board"
+          }
+        }
+      ]
     }
   ],
   "drivers": [

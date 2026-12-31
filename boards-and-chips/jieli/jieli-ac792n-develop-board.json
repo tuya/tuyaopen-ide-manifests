@@ -41,8 +41,8 @@
         },
         "kconfig": null,
         "note": {
-          "en": "Schematic J35: PD1=SD_DET, PD2–PD5=SD_DAT3–0, PD6=SD_CMD, PD7=SD_CLK. AC7926A SDK SD0_A profile cross-checks the bus mapping. PD1 is also the default UART0 debug TX in that SDK profile, so card detect and logging TX conflict unless reconfigured.",
-          "zh-CN": "原理图 J35：PD1=SD_DET、PD2–PD5=SD_DAT3–0、PD6=SD_CMD、PD7=SD_CLK。AC7926A SDK 的 SD0_A 配置与总线映射一致。该 SDK 配置还默认用 PD1 作为 UART0 调试 TX，因此卡检测和日志 TX 会冲突，除非重新配置。"
+          "en": "J35 uses PD1 for card detection, PD2–PD5 for data, PD6 for CMD and PD7 for CLK. TuyaOpen logs and CLI use UART2 on PB4/PB5.",
+          "zh-CN": "J35 使用 PD1 检测卡片，PD2–PD5 为数据线，PD6 为 CMD，PD7 为 CLK。TuyaOpen 日志和 CLI 使用 PB4/PB5 上的 UART2。"
         }
       }
     ],
@@ -90,7 +90,9 @@
             }
           ]
         },
-        "kconfig": null,
+        "kconfig": {
+          "ENABLE_JIELI_ADKEY_BUTTON": 1
+        },
         "note": {
           "en": "PD0 is used by the board key resistor ladder.",
           "zh-CN": "PD0 用于板载电阻分压按键。"
@@ -146,7 +148,7 @@
         "width": 480,
         "height": 800,
         "pixelFormat": "RGB565",
-        "mounting": "onboard",
+        "mounting": "accessory",
         "pinLocked": true,
         "kconfig": null,
         "note": {
@@ -170,10 +172,51 @@
     ],
     "camera": [
       {
+        "id": "cam1-csi2",
+        "name": {
+          "en": "CAM1 MIPI-CSI2 camera",
+          "zh-CN": "CAM1 MIPI-CSI2 摄像头"
+        },
+        "interface": "MIPI",
+        "mounting": "accessory",
+        "pinLocked": true,
+        "pins": {
+          "MIPI": [
+            {
+              "role": "mclk",
+              "gpio": 74
+            },
+            {
+              "role": "pwdn",
+              "gpio": 75
+            },
+            {
+              "role": "rst",
+              "gpio": 76
+            },
+            {
+              "role": "i2c_scl",
+              "gpio": 78
+            },
+            {
+              "role": "i2c_sda",
+              "gpio": 77
+            }
+          ]
+        },
+        "kconfig": {
+          "JIELI_AC792N_CAMERA_MIPI_CSI": 1
+        },
+        "note": {
+          "en": "Default camera. IIC2 uses PE14/PE13. CAM1 and CAM2 are mutually exclusive.",
+          "zh-CN": "默认摄像头，IIC2 使用 PE14/PE13。CAM1 与 CAM2 二选一。"
+        }
+      },
+      {
         "id": "dvp0-camera",
         "name": {
-          "en": "DVP0 camera connector",
-          "zh-CN": "DVP0 摄像头接口"
+          "en": "CAM2 DVP0 camera",
+          "zh-CN": "CAM2 DVP0 摄像头"
         },
         "interface": "DVP",
         "mounting": "accessory",
@@ -250,7 +293,9 @@
             }
           ]
         },
-        "kconfig": null,
+        "kconfig": {
+          "JIELI_AC792N_CAMERA_DVP0": 1
+        },
         "note": {
           "en": "V1.2 schematic CAM2/DVP0 mapping. PWDN is a passive bias network with no MCU GPIO assignment; camera bus data and timing use the listed GPIOs. SDK AC7926A profile cross-checks the control pins.",
           "zh-CN": "V1.2 原理图 CAM2/DVP0 映射。PWDN 为无 MCU GPIO 分配的被动偏置网络；摄像头数据及时序使用所列 GPIO。AC7926A SDK 配置交叉核对控制引脚。"
@@ -487,7 +532,8 @@
         "GPIO",
         "LCD_D0",
         "PAP_D0A",
-        "TS0_SYNC"
+        "TS0_SYNC",
+        "UART1_TX"
       ]
     },
     {
@@ -496,7 +542,8 @@
         "GPIO",
         "LCD_D1",
         "PAP_D1A",
-        "TS0_CLK"
+        "TS0_CLK",
+        "UART1_RX"
       ]
     },
     {
@@ -611,7 +658,8 @@
         "GPIO",
         "LCD_D10",
         "PAP_D10AB",
-        "TS1_SYNC"
+        "TS1_SYNC",
+        "UART3_TX"
       ]
     },
     {
@@ -620,7 +668,8 @@
         "GPIO",
         "LCD_D11",
         "PAP_D11AB",
-        "TS1_CLK"
+        "TS1_CLK",
+        "UART3_RX"
       ]
     },
     {
@@ -629,7 +678,8 @@
         "GPIO",
         "LCD_D12",
         "PAP_D12AB",
-        "TS1_D0"
+        "TS1_D0",
+        "UART2_TX"
       ]
     },
     {
@@ -638,7 +688,8 @@
         "GPIO",
         "LCD_D13",
         "PAP_D13AB",
-        "TS1_D1"
+        "TS1_D1",
+        "UART2_RX"
       ]
     },
     {
@@ -647,7 +698,8 @@
         "GPIO",
         "LCD_D14",
         "PAP_D14AB",
-        "TS1_D2"
+        "TS1_D2",
+        "UART4_TX"
       ]
     },
     {
@@ -656,7 +708,8 @@
         "GPIO",
         "LCD_D15",
         "PAP_D15AB",
-        "TS1_D3"
+        "TS1_D3",
+        "UART4_RX"
       ]
     },
     {
