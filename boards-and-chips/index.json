@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "boardsAndChips",
-  "publishedAt": "2026-12-30T02:59:18Z",
+  "publishedAt": "2026-12-31T04:42:37Z",
   "items": [
     {
       "id": "tuya-t5-e1",
@@ -2283,13 +2283,15 @@
         "zh-CN": "杰理科技"
       },
       "summary": {
-        "en": "JieLi AC79_DevKitBoard (AC791N/WL82) built around the AC791N dual-core floating-point DSP up to 320 MHz, with Wi-Fi 802.11b/g/n and dual-mode Bluetooth. 8 MiB flash, onboard audio with an external 8002 PA, K1 ADC key, UART1 log and UART0 CLI.",
-        "zh-CN": "杰理 AC79_DevKitBoard（AC791N/WL82）搭载 AC791N 双核浮点 DSP（最高 320MHz），集成 Wi-Fi 802.11b/g/n 与双模蓝牙。配备 8 MiB Flash、板载音频（外置 8002 功放）、K1 ADC 按键、UART1 日志与 UART0 CLI。"
+        "en": "AC791N (WL82) with Wi-Fi, Bluetooth, 8 MiB flash, 8 MiB SDRAM, audio and K1. Supports an MCU8080 LCD and GC2145 (DVP) or GC0310 (SPI2). Logs and CLI share UART1 on PB3/PB7 at 115200 baud.",
+        "zh-CN": "AC791N（WL82），支持 Wi-Fi 和蓝牙，配备 8 MiB Flash、8 MiB SDRAM、音频和 K1 按键。可接 MCU8080 屏幕及 GC2145（DVP）或 GC0310（SPI2）。日志与 CLI 共用 UART1（PB3/PB7，115200）。"
       },
       "tags": [
         "wifi",
         "ble",
+        "display",
         "audio",
+        "camera",
         "button",
         "development"
       ],
@@ -2317,8 +2319,8 @@
         "zh-CN": "杰理科技"
       },
       "summary": {
-        "en": "JieLi AC792N_Develop_Board (WL83) based on the AC792N dual-core floating-point DSP up to 320 MHz with Wi-Fi 802.11b/g/n and Bluetooth 5.4. 8 MiB flash, onboard audio with an external LTK5313 PA, K1 ADC key, an optional 480x800 MIPI-DSI ST7701S display accessory, and optional GC0308 DVP camera.",
-        "zh-CN": "杰理 AC792N_Develop_Board（WL83）基于 AC792N 双核浮点 DSP（最高 320MHz），集成 Wi-Fi 802.11b/g/n 与蓝牙 5.4。配备 8 MiB Flash、板载音频（外置 LTK5313 功放）、K1 ADC 按键，并支持选配 480x800 MIPI-DSI ST7701S 显示屏和 GC0308 DVP 摄像头。"
+        "en": "AC792N (WL83) with Wi-Fi, Bluetooth, 8 MiB flash, 16 MiB SDRAM, audio and K1. Supports the ST7701S display and CAM1 (MIPI-CSI2) or CAM2 (DVP0). Logs and CLI share UART2 on J26 PB4/PB5 at 115200 baud.",
+        "zh-CN": "AC792N（WL83），支持 Wi-Fi 和蓝牙，配备 8 MiB Flash、16 MiB SDRAM、音频和 K1 按键。可接 ST7701S 屏幕及 CAM1（MIPI-CSI2）或 CAM2（DVP0）。日志与 CLI 共用 UART2（J26 PB4/PB5，115200）。"
       },
       "tags": [
         "wifi",

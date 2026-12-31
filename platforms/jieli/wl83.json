@@ -67,7 +67,7 @@
     },
     "uart": {
       "enabled": true,
-      "count": 2,
+      "count": 5,
       "spec": {
         "databits": [
           "TUYA_UART_DATA_LEN_8BIT"
@@ -84,17 +84,12 @@
         "ports": [
           {
             "id": 0,
-            "role": "log",
+            "role": "general",
             "irq": {
               "rx": true,
               "tx": false
             },
-            "pinGroups": [
-              {
-                "tx": 49,
-                "rx": 75
-              }
-            ]
+            "pinGroups": []
           },
           {
             "id": 1,
@@ -105,21 +100,63 @@
             },
             "pinGroups": [
               {
+                "tx": 4,
+                "rx": 5
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "role": "log",
+            "irq": {
+              "rx": true,
+              "tx": false
+            },
+            "pinGroups": [
+              {
                 "tx": 20,
                 "rx": 21
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "role": "general",
+            "irq": {
+              "rx": true,
+              "tx": false
+            },
+            "pinGroups": [
+              {
+                "tx": 18,
+                "rx": 19
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "role": "general",
+            "irq": {
+              "rx": true,
+              "tx": false
+            },
+            "pinGroups": [
+              {
+                "tx": 22,
+                "rx": 23
               }
             ]
           }
         ]
       },
       "note": {
-        "en": "Only 8N1 without flow control. UART0 carries the log console on PD1/PE11; UART1 is the SDK uart2 block on PB4/PB5. Receive is interrupt driven.",
-        "zh-CN": "仅支持 8N1、无流控。UART0 是 PD1/PE11 上的日志串口；UART1 对应 SDK 的 uart2，引脚 PB4/PB5。接收为中断驱动。"
+        "en": "UART2 shares logs and CLI on J26 (PB4 TX, PB5 RX, 115200 8N1). Use pinmux before opening an application UART. UART0 requires an explicit TX/RX pair.",
+        "zh-CN": "UART2 默认共用日志和 CLI（J26 PB4 TX、PB5 RX，115200 8N1）。应用串口可在打开前用 Pinmux 选择空闲管脚。UART0 需指定 TX、RX。"
       }
     },
     "i2c": {
       "enabled": true,
-      "count": 3,
+      "count": 4,
       "spec": {
         "role": [
           "TUYA_IIC_MODE_MASTER"
@@ -141,8 +178,8 @@
             "irq": false,
             "pinGroups": [
               {
-                "scl": 4,
-                "sda": 5
+                "scl": 1,
+                "sda": 2
               }
             ],
             "swAnyGpio": false
@@ -155,8 +192,8 @@
             "irq": false,
             "pinGroups": [
               {
-                "scl": 6,
-                "sda": 7
+                "scl": 72,
+                "sda": 71
               }
             ],
             "swAnyGpio": false
@@ -164,16 +201,25 @@
           {
             "id": 2,
             "type": [
-              "sw"
+              "hw"
             ],
             "irq": false,
             "pinGroups": [
               {
-                "scl": 2,
-                "sda": 3
+                "scl": 78,
+                "sda": 77
               }
             ],
             "swAnyGpio": false
+          },
+          {
+            "id": 3,
+            "type": [
+              "sw"
+            ],
+            "irq": false,
+            "pinGroups": [],
+            "swAnyGpio": true
           }
         ],
         "portType": [
@@ -182,8 +228,8 @@
         ]
       },
       "note": {
-        "en": "IIC0 and IIC1 are hardware buses (100 kHz / 400 kHz / 1 MHz, 3.4 MHz rejected); IIC2 is the software bus with fixed timing, so its requested speed is ignored.",
-        "zh-CN": "IIC0、IIC1 是硬件总线（100 kHz / 400 kHz / 1 MHz，3.4 MHz 被拒绝）；IIC2 是软件模拟总线，时序固定，请求的速率不生效。"
+        "en": "IIC0/1/2 support pinmux and default to touch, CAM2 and CAM1 respectively. Software IIC3 is disabled by default. Set two distinct free pins in the board configuration.",
+        "zh-CN": "硬件 IIC0/1/2 支持 Pinmux，默认分别用于触摸、CAM2 和 CAM1。软件 IIC3 默认关闭，在板级配置中指定两个不同的空闲管脚。"
       }
     },
     "spi": {
@@ -194,7 +240,10 @@
           "TUYA_SPI_ROLE_MASTER"
         ],
         "mode": [
-          "TUYA_SPI_MODE0"
+          "TUYA_SPI_MODE0",
+          "TUYA_SPI_MODE1",
+          "TUYA_SPI_MODE2",
+          "TUYA_SPI_MODE3"
         ],
         "csType": [
           "TUYA_SPI_SOFT_TYPE"
@@ -249,13 +298,13 @@
         ]
       },
       "note": {
-        "en": "Master only, 8-bit, mode 0; the rate is set at init. Chip select is driven by the caller as GPIO. Per-pin pinmux works only before the port is opened.",
-        "zh-CN": "仅主机、8 位、模式 0；速率在初始化时设置。片选由用户当作 GPIO 驱动。逐管脚的 pinmux 只在端口打开前有效。"
+        "en": "Master, 8-bit, modes 0–3, software CS. Set the clock at init. Use pinmux before opening the port to select free GPIOs.",
+        "zh-CN": "主机，8 位，模式 0–3，软件片选。初始化时指定频率，打开端口前可用 Pinmux 选择空闲 GPIO。"
       }
     },
     "pwm": {
       "enabled": true,
-      "count": 4,
+      "count": 8,
       "spec": {
         "polarity": [
           "TUYA_PWM_POSITIVE",
@@ -291,20 +340,41 @@
             "id": 3,
             "pin": 28,
             "irq": false
+          },
+          {
+            "id": 4,
+            "pin": null,
+            "irq": false
+          },
+          {
+            "id": 5,
+            "pin": null,
+            "irq": false
+          },
+          {
+            "id": 6,
+            "pin": null,
+            "irq": false
+          },
+          {
+            "id": 7,
+            "pin": null,
+            "irq": false
           }
         ]
       },
       "note": {
-        "en": "Four MCPWM channels, each driving a complementary H/L pair; the pin listed is the H side (L: 25, 10, 27, 29). cycle == 0 is treated as 10000.",
-        "zh-CN": "四路 MCPWM，每路驱动一对互补的 H/L，表中所列为 H 引脚（L 分别为 25、10、27、29）。cycle 为 0 时按 10000 处理。"
+        "en": "PWM0–3 use MCPWM H/L pairs PB8/9, PA8/10, PB10/11 and PB12/13 (H shown). Assign PWM4/5 by pinmux. Enable PWM6/7 in board configuration. They share TIMER4/5 with Timer1/2.",
+        "zh-CN": "PWM0–3 的 MCPWM H/L 默认组合为 PB8/9、PA8/10、PB10/11、PB12/13（表中列出 H 脚）。PWM4/5 通过 Pinmux 指定，PWM6/7 在板级配置中开启，与 Timer1/2 共用 TIMER4/5。"
       }
     },
     "adc": {
       "enabled": true,
-      "count": 1,
+      "count": 2,
       "spec": {
         "bits": 10,
         "mode": [
+          "TUYA_ADC_SINGLE",
           "TUYA_ADC_SCAN",
           "TUYA_ADC_CONTINUOUS"
         ],
@@ -377,12 +447,81 @@
                 "pin": 112
               }
             ]
+          },
+          {
+            "id": 1,
+            "channels": [
+              {
+                "id": 0,
+                "pin": 48
+              },
+              {
+                "id": 1,
+                "pin": 49
+              },
+              {
+                "id": 2,
+                "pin": 54
+              },
+              {
+                "id": 3,
+                "pin": 55
+              },
+              {
+                "id": 4,
+                "pin": 56
+              },
+              {
+                "id": 5,
+                "pin": 57
+              },
+              {
+                "id": 6,
+                "pin": 58
+              },
+              {
+                "id": 7,
+                "pin": 68
+              },
+              {
+                "id": 8,
+                "pin": 69
+              },
+              {
+                "id": 9,
+                "pin": 70
+              },
+              {
+                "id": 10,
+                "pin": 71
+              },
+              {
+                "id": 11,
+                "pin": 72
+              },
+              {
+                "id": 12,
+                "pin": 73
+              },
+              {
+                "id": 13,
+                "pin": 45
+              },
+              {
+                "id": 14,
+                "pin": 96
+              },
+              {
+                "id": 15,
+                "pin": 112
+              }
+            ]
           }
         ]
       },
       "note": {
-        "en": "ADC0, 10 bit, 3.3 V reference, at most 8 channels per request. Single sampling is rejected. Scan sampling is accepted by the adapter as well.",
-        "zh-CN": "ADC0，10 位，3.3V 参考，单次请求最多 8 个通道；单次采样被拒绝。适配层也接受扫描采样。"
+        "en": "ADC0 and ADC1 share the sampling queue. Both support external inputs or internal channels 0–2 (VBAT, VBG, temperature). 10-bit, 3.3 V reference.",
+        "zh-CN": "ADC0 和 ADC1 共用采样队列，均可选择外部输入或内部通道 0–2（VBAT、VBG、温度）。10 位，参考电压 3.3 V。"
       }
     },
     "timer": {
@@ -404,8 +543,8 @@
         ]
       },
       "note": {
-        "en": "One logical timer can be active at a time; a second start returns OPRT_RESOURCE_NOT_READY. Callbacks run in the SDK timer task, not in an ISR.",
-        "zh-CN": "同一时刻只能有一个定时器处于活动状态，第二次启动返回 OPRT_RESOURCE_NOT_READY；回调在 SDK 定时任务中执行，不在中断里。"
+        "en": "Timer0/3/4/5 share one task timer. Timer1/2 use TIMER4/5 with interrupt callbacks. Periods are in microseconds.",
+        "zh-CN": "Timer0/3/4/5 共用一个任务定时器，同时只能开启一路。Timer1/2 使用 TIMER4/5，在中断中回调。周期单位为微秒。"
       }
     }
   },

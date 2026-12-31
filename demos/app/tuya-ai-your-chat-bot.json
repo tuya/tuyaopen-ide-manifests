@@ -339,7 +339,9 @@
             "zh-CN": "杰理 AC79_DevKitBoard"
           },
           "peripherals": [
+            "display",
             "audio",
+            "camera",
             "button"
           ]
         }
@@ -357,6 +359,7 @@
           "peripherals": [
             "display",
             "audio",
+            "camera",
             "button"
           ]
         }
@@ -402,6 +405,10 @@
     },
     {
       "driver": "led",
+      "level": "optional"
+    },
+    {
+      "driver": "camera",
       "level": "optional"
     }
   ]

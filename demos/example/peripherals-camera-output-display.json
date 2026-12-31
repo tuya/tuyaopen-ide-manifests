@@ -70,6 +70,25 @@
           ]
         }
       ]
+    },
+    {
+      "board": "jieli-ac79-devkitboard",
+      "options": [
+        {
+          "file": "JIELI_AC79_DevKitBoard_dvp_lcd.config",
+          "name": {
+            "en": "GC2145 DVP + LCD",
+            "zh-CN": "GC2145 DVP + LCD"
+          }
+        },
+        {
+          "file": "JIELI_AC79_DevKitBoard_spi_lcd.config",
+          "name": {
+            "en": "GC0310 SPI2 + LCD",
+            "zh-CN": "GC0310 SPI2 + LCD"
+          }
+        }
+      ]
     }
   ],
   "documentation": {

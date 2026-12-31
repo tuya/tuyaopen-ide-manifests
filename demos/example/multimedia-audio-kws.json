@@ -25,6 +25,18 @@
           }
         }
       ]
+    },
+    {
+      "board": "jieli-ac79-devkitboard",
+      "options": [
+        {
+          "file": "JIELI_AC79_DevKitBoard.config",
+          "name": {
+            "en": "JieLi AC79_DevKitBoard",
+            "zh-CN": "杰理 AC79_DevKitBoard"
+          }
+        }
+      ]
     }
   ],
   "drivers": [

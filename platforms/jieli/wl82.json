@@ -63,19 +63,19 @@
           ],
           "pins": [],
           "note": {
-            "en": "Interrupt-capable GPIO pad coverage is not fully established from the available WL82 sources; the pinout lists SDK logical GPIO codes.",
-            "zh-CN": "现有 WL82 资料无法完整确认支持中断的 GPIO 焊盘范围；引脚表列出的是 SDK 逻辑 GPIO 编号。"
+            "en": "Two remappable edge interrupt slots.",
+            "zh-CN": "两路可重映射的边沿中断。"
           }
         }
       },
       "note": {
-        "en": "Interrupt-capable GPIO pad coverage is not fully established from the available WL82 sources; the pinout lists SDK logical GPIO codes. PD0-PD6 are the external SPI flash bus on the AC79_DevKitBoard.",
-        "zh-CN": "现有 WL82 资料无法完全确认支持中断的 GPIO 焊盘范围；引脚表列出的是 SDK 逻辑 GPIO 编号。PD0-PD6 在 AC79_DevKitBoard 上是外置 SPI flash 总线。"
+        "en": "Logical GPIO numbers. PD0–PD6 are reserved for external flash on AC79_DevKitBoard.",
+        "zh-CN": "表中使用 GPIO 逻辑编号。AC79_DevKitBoard 的 PD0–PD6 用于外置 Flash。"
       }
     },
     "uart": {
       "enabled": true,
-      "count": 2,
+      "count": 3,
       "spec": {
         "databits": [
           "TUYA_UART_DATA_LEN_8BIT"
@@ -118,6 +118,20 @@
           },
           {
             "id": 1,
+            "role": "log",
+            "irq": {
+              "rx": false,
+              "tx": false
+            },
+            "pinGroups": [
+              {
+                "tx": 19,
+                "rx": 23
+              }
+            ]
+          },
+          {
+            "id": 2,
             "role": "general",
             "irq": {
               "rx": false,
@@ -133,8 +147,8 @@
         ]
       },
       "note": {
-        "en": "Only 8N1 without flow control. Receive is polled every 10 ms with a 1 KB ring buffer, so no RX interrupt is reported. UART1 is the SDK uart2 block on fixed PH2/PH3 and is opt-in: opening it stops the vendor debug console on PB3.",
-        "zh-CN": "仅支持 8N1、无流控。接收由任务每 10 ms 轮询一次，1 KB 环形缓冲，因此没有 RX 中断。UART1 对应 SDK 的 uart2，固定 PH2/PH3，需要显式开启：打开后会停掉 PB3 上的厂商调试台。"
+        "en": "UART1 shares logs and CLI (PB3 TX, PB7 RX, 115200 8N1). UART0 uses fixed pin pairs. UART2 is opt-in on PH2/PH3 and conflicts with the camera. RX is polled.",
+        "zh-CN": "UART1 默认共用日志和 CLI（PB3 TX、PB7 RX，115200 8N1）。UART0 只能选择固定组合。UART2 默认关闭，PH2/PH3 与摄像头共用。接收采用轮询。"
       }
     },
     "i2c": {
@@ -159,23 +173,24 @@
             "irq": false,
             "pinGroups": [
               {
+                "scl": 112,
+                "sda": 113
+              },
+              {
                 "scl": 0,
                 "sda": 1
               }
             ],
-            "swAnyGpio": false
+            "swAnyGpio": true
           },
           {
             "id": 1,
             "type": [
-              "hw"
+              "hw",
+              "sw"
             ],
             "irq": false,
             "pinGroups": [
-              {
-                "scl": 148,
-                "sda": 149
-              },
               {
                 "scl": 7,
                 "sda": 8
@@ -187,9 +202,13 @@
               {
                 "scl": 112,
                 "sda": 113
+              },
+              {
+                "scl": 148,
+                "sda": 149
               }
             ],
-            "swAnyGpio": false
+            "swAnyGpio": true
           }
         ],
         "portType": [
@@ -198,8 +217,8 @@
         ]
       },
       "note": {
-        "en": "IIC0 is the vendor software (bit-banged) bus with fixed timing, so the requested speed is ignored and its pins come from the board config. IIC1 is the hardware bus and accepts 400 kHz only.",
-        "zh-CN": "IIC0 是厂商的软件模拟（bit-bang）总线，时序固定，请求的速率不生效，引脚来自板级配置；IIC1 是硬件总线，只接受 400 kHz。"
+        "en": "IIC0 is software on PH0/PH1 with a camera or PA0/PA1 by default without one. IIC1 uses 400 kHz hardware on the listed pairs, or software on other configured GPIOs. GC0310 uses software IIC1 on PH0/PH1.",
+        "zh-CN": "IIC0 为软件总线，有摄像头时用 PH0/PH1，无摄像头时默认 PA0/PA1。IIC1 的硬件组合使用 400 kHz，其他 GPIO 组合使用软件总线。GC0310 使用 PH0/PH1 上的软件 IIC1。"
       }
     },
     "spi": {
@@ -228,16 +247,11 @@
             "backend": "spi",
             "irq": false,
             "dma": false,
-            "freq": {
-              "min": 1000000,
-              "max": 1000000
-            },
             "pinGroups": [
               {
                 "clk": 35,
                 "mosi": 36,
-                "miso": 32,
-                "cs": 37
+                "miso": 32
               }
             ]
           },
@@ -246,20 +260,16 @@
             "backend": "spi",
             "irq": false,
             "dma": false,
-            "freq": {
-              "min": 1000000,
-              "max": 1000000
-            },
             "pinGroups": [
-              {
-                "clk": 22,
-                "mosi": 23,
-                "miso": 21
-              },
               {
                 "clk": 41,
                 "mosi": 42,
                 "miso": 40
+              },
+              {
+                "clk": 22,
+                "mosi": 23,
+                "miso": 21
               }
             ]
           },
@@ -268,10 +278,6 @@
             "backend": "spi",
             "irq": false,
             "dma": false,
-            "freq": {
-              "min": 1000000,
-              "max": 1000000
-            },
             "pinGroups": [
               {
                 "clk": 112,
@@ -288,16 +294,17 @@
         ]
       },
       "note": {
-        "en": "Fixed 1 MHz: WL82 has no baud-rate ioctl, so any other rate is rejected. Chip select is driven by the caller as GPIO; the SPI2 USB group and the SPI0 group A route are not usable.",
-        "zh-CN": "固定 1 MHz：WL82 没有波特率 ioctl，其他速率会被拒绝。片选由用户当作 GPIO 驱动；SPI2 的 USB 组和 SPI0 的 A 组不可用。"
+        "en": "Mode 0, 8-bit, software CS. Set the clock at init (divider 1–256). Use fixed groups only. SPI1 defaults to PC9/PC10/PC8. PB6/PB7/PB5 shares the CLI RX pin. Disable the camera to use SPI2.",
+        "zh-CN": "模式 0，8 位，软件片选。初始化时设置频率（分频 1–256），只能选固定组合。SPI1 默认 PC9/PC10/PC8，PB6/PB7/PB5 与 CLI RX 共用 PB7。使用 SPI2 需关闭摄像头。"
       }
     },
     "pwm": {
       "enabled": true,
-      "count": 1,
+      "count": 10,
       "spec": {
         "polarity": [
-          "TUYA_PWM_POSITIVE"
+          "TUYA_PWM_POSITIVE",
+          "TUYA_PWM_NEGATIVE"
         ],
         "countMode": [
           "TUYA_PWM_CNT_UP"
@@ -314,20 +321,66 @@
             "id": 0,
             "pin": 114,
             "irq": false
+          },
+          {
+            "id": 1,
+            "pin": 38,
+            "irq": false
+          },
+          {
+            "id": 2,
+            "pin": 3,
+            "irq": false
+          },
+          {
+            "id": 3,
+            "pin": 7,
+            "irq": false
+          },
+          {
+            "id": 4,
+            "pin": 39,
+            "irq": false
+          },
+          {
+            "id": 5,
+            "pin": 112,
+            "irq": false
+          },
+          {
+            "id": 6,
+            "pin": 32,
+            "irq": false
+          },
+          {
+            "id": 7,
+            "pin": 115,
+            "irq": false
+          },
+          {
+            "id": 8,
+            "pin": 18,
+            "irq": false
+          },
+          {
+            "id": 9,
+            "pin": 22,
+            "irq": false
           }
         ]
       },
       "note": {
-        "en": "Single channel: PWM0 is the TIMER2 output on one pin, default PH2. cycle == 0 is treated as 10000, negative polarity and multichannel start/stop are not supported.",
-        "zh-CN": "单通道：PWM0 是 TIMER2 在单个引脚上的输出，默认 PH2。cycle 为 0 时按 10000 处理；负极性以及多通道启停不支持。"
+        "en": "PWM0/1 use TIMER2/3 with pinmux and positive polarity only. PWM2–9 use fixed MCPWM H/L pairs PA3/4, PA7/8, PC7/8, PH0/1, PC0/2, PH3/7, PB2/3 and PB6/7. The listed pin is H.",
+        "zh-CN": "PWM0/1 使用 TIMER2/3，支持 Pinmux，仅正极性。PWM2–9 固定 H/L 组合为 PA3/4、PA7/8、PC7/8、PH0/1、PC0/2、PH3/7、PB2/3、PB6/7。表中列出 H 脚。"
       }
     },
     "adc": {
       "enabled": true,
-      "count": 1,
+      "count": 2,
       "spec": {
         "bits": 10,
         "mode": [
+          "TUYA_ADC_SINGLE",
           "TUYA_ADC_SCAN",
           "TUYA_ADC_CONTINUOUS"
         ],
@@ -392,12 +445,73 @@
                 "pin": 148
               }
             ]
+          },
+          {
+            "id": 1,
+            "channels": [
+              {
+                "id": 0,
+                "pin": 7
+              },
+              {
+                "id": 1,
+                "pin": 8
+              },
+              {
+                "id": 2,
+                "pin": 10
+              },
+              {
+                "id": 3,
+                "pin": 17
+              },
+              {
+                "id": 4,
+                "pin": 22
+              },
+              {
+                "id": 5,
+                "pin": 23
+              },
+              {
+                "id": 6,
+                "pin": 32
+              },
+              {
+                "id": 7,
+                "pin": 33
+              },
+              {
+                "id": 8,
+                "pin": 41
+              },
+              {
+                "id": 9,
+                "pin": 42
+              },
+              {
+                "id": 10,
+                "pin": 112
+              },
+              {
+                "id": 11,
+                "pin": 115
+              },
+              {
+                "id": 12,
+                "pin": 149
+              },
+              {
+                "id": 13,
+                "pin": 148
+              }
+            ]
           }
         ]
       },
       "note": {
-        "en": "ADC0, 10 bit, 3.3 V reference, at most 10 channels per request. Single sampling is rejected. Scan sampling is accepted by the adapter as well.",
-        "zh-CN": "ADC0，10 位，3.3V 参考，单次请求最多 10 个通道；单次采样被拒绝。适配层也接受扫描采样。"
+        "en": "ADC0 and ADC1 share the sampling queue. Both support external inputs or internal channels 0–2 (VBAT, VBG, temperature). 10-bit, 3.3 V reference.",
+        "zh-CN": "ADC0 和 ADC1 共用采样队列，均可选择外部输入或内部通道 0–2（VBAT、VBG、温度）。10 位，参考电压 3.3 V。"
       }
     },
     "timer": {
@@ -419,8 +533,8 @@
         ]
       },
       "note": {
-        "en": "One logical timer can be active at a time; a second start returns OPRT_RESOURCE_NOT_READY. Callbacks run in the SDK timer task, not in an ISR.",
-        "zh-CN": "同一时刻只能有一个定时器处于活动状态，第二次启动返回 OPRT_RESOURCE_NOT_READY；回调在 SDK 定时任务中执行，不在中断里。"
+        "en": "Timer0/3/4/5 share one task timer. Timer1/2 use TIMER4/5 with interrupt callbacks. Periods are in microseconds.",
+        "zh-CN": "Timer0/3/4/5 共用一个任务定时器，同时只能开启一路。Timer1/2 使用 TIMER4/5，在中断中回调。周期单位为微秒。"
       }
     }
   },

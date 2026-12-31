@@ -1,6 +1,6 @@
 {
   "id": "peripherals-audio-codecs",
-  "source": "https://github.com/tuya/TuyaOpen/tree/master/examples/peripherals/audio_codecs",
+  "source": "https://github.com/tuya/TuyaOpen/tree/master/examples/peripherals/audio_codecs/output_speaker",
   "configs": [
     {
       "board": "tuya-t5ai-board",
@@ -98,6 +98,30 @@
           "peripherals": [
             "audio"
           ]
+        }
+      ]
+    },
+    {
+      "board": "jieli-ac79-devkitboard",
+      "options": [
+        {
+          "file": "JIELI_AC79_DevKitBoard.config",
+          "name": {
+            "en": "JieLi AC79_DevKitBoard",
+            "zh-CN": "杰理 AC79_DevKitBoard"
+          }
+        }
+      ]
+    },
+    {
+      "board": "jieli-ac792n-develop-board",
+      "options": [
+        {
+          "file": "JIELI_AC792N_Develop_Board.config",
+          "name": {
+            "en": "JieLi AC792N_Develop_Board",
+            "zh-CN": "杰理 AC792N_Develop_Board"
+          }
         }
       ]
     }

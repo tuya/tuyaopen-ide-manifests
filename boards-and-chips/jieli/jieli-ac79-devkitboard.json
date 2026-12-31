@@ -29,8 +29,8 @@
         },
         "kconfig": null,
         "note": {
-          "en": "The board SDK selects SD0 group A in 1-bit mode: PB7=CLK, PB6=CMD, PB5=DATA0.",
-          "zh-CN": "板级 SDK 选择 SD0 A 组单线模式：PB7=CLK、PB6=CMD、PB5=DATA0。"
+          "en": "SD0 group A uses PB7 CLK, PB6 CMD and PB5 DATA0. Move the UART1 RX pin before using the slot.",
+          "zh-CN": "SD0 A 组使用 PB7 CLK、PB6 CMD 和 PB5 DATA0。使用卡槽前需移开 UART1 RX。"
         }
       }
     ],
@@ -78,7 +78,9 @@
             }
           ]
         },
-        "kconfig": null,
+        "kconfig": {
+          "ENABLE_JIELI_ADKEY_BUTTON": 1
+        },
         "note": {
           "en": "PB1 is the board SDK ADKEY input.",
           "zh-CN": "PB1 是板级 SDK 配置的 ADKEY 输入。"
@@ -89,8 +91,8 @@
       {
         "id": "dvp-camera-connector",
         "name": {
-          "en": "DVP camera connector",
-          "zh-CN": "DVP 摄像头接口"
+          "en": "GC2145 DVP camera",
+          "zh-CN": "GC2145 DVP 摄像头"
         },
         "interface": "DVP",
         "mounting": "accessory",
@@ -159,10 +161,61 @@
             }
           ]
         },
-        "kconfig": null,
+        "kconfig": {
+          "JIELI_BOARD_CAMERA_GC2145": 1
+        },
         "note": {
-          "en": "Optional camera module. The WL82 DevKit SDK selects DVP group A: PA0–PA10 for data/sync, PH0/PH1 for SCCB, PH2=MCLK, PH3=RESET.",
-          "zh-CN": "可选摄像头模组。WL82 DevKit SDK 选择 DVP A 组：PA0–PA10 用于数据/同步，PH0/PH1 为 SCCB，PH2=MCLK，PH3=RESET。"
+          "en": "Default camera. The driver data order is PA7 to PA0. IIC0 uses PH0/PH1. PH2/PH3 carry XCLK and reset. Disable the camera before using SPI2.",
+          "zh-CN": "默认摄像头。驱动数据顺序为 PA7 至 PA0，IIC0 使用 PH0/PH1，PH2/PH3 分别为 XCLK 和复位。使用通用 SPI2 前需关闭摄像头。"
+        }
+      },
+      {
+        "id": "gc0310-spi2",
+        "name": {
+          "en": "GC0310 SPI2 camera",
+          "zh-CN": "GC0310 SPI2 摄像头"
+        },
+        "interface": "SPI",
+        "mounting": "accessory",
+        "pinLocked": true,
+        "pins": {
+          "SPI": [
+            {
+              "role": "clk",
+              "gpio": 3
+            },
+            {
+              "role": "mosi",
+              "gpio": 4
+            },
+            {
+              "role": "miso",
+              "gpio": 2
+            },
+            {
+              "role": "mclk",
+              "gpio": 114
+            },
+            {
+              "role": "rst",
+              "gpio": 115
+            },
+            {
+              "role": "i2c_scl",
+              "gpio": 112
+            },
+            {
+              "role": "i2c_sda",
+              "gpio": 113
+            }
+          ]
+        },
+        "kconfig": {
+          "JIELI_BOARD_CAMERA_GC0310": 1
+        },
+        "note": {
+          "en": "Alternative to GC2145. Reserves SPI2 group C and software IIC1 on PH0/PH1.",
+          "zh-CN": "与 GC2145 二选一，占用 SPI2 C 组和 PH0/PH1 上的软件 IIC1。"
         }
       }
     ],
@@ -274,8 +327,8 @@
         },
         "kconfig": null,
         "note": {
-          "en": "DevKitBoard.c configures the touch panel with .rst_pin = IO_PORTB_00 (the reset shared with the LCD) and .touch_int_pin = IO_PORTB_04. PH0/PH1 are the I2C clock and data.",
-          "zh-CN": "DevKitBoard.c 将触摸屏配置为 .rst_pin = IO_PORTB_00（与 LCD 共用的复位）和 .touch_int_pin = IO_PORTB_04；PH0/PH1 为 I2C 时钟与数据。"
+          "en": "Select FT6236 or GT911 to match the panel. PB0 shares LCD reset, PB4 is INT.",
+          "zh-CN": "按实际屏幕选择 FT6236 或 GT911。PB0 与 LCD 共用复位，PB4 为中断脚。"
         }
       }
     ]
@@ -306,8 +359,8 @@
         "zh-CN": "J18 扩展 GPIO 排针"
       },
       "note": {
-        "en": "19x2 header. PA0–PA10 are shared with the default DVP camera; PB5–PB7 are shared with the TF slot; PB3 is also the SDK debug UART1 TX. Disconnect/reconfigure those functions before using the pins as general GPIO.",
-        "zh-CN": "19×2 排针。PA0–PA10 与默认 DVP 摄像头复用；PB5–PB7 与 TF 卡槽复用；PB3 也是 SDK 调试 UART1 TX。将引脚作为普通 GPIO 使用前须断开或重新配置相关功能。"
+        "en": "J18 shares PA0–PA10 with DVP and PB5–PB7 with the TF slot. UART1 logs and CLI use PB3 TX and PB7 RX.",
+        "zh-CN": "J18 的 PA0–PA10 与 DVP 共用，PB5–PB7 与 TF 卡槽共用。UART1 日志和 CLI 使用 PB3 TX、PB7 RX。"
       },
       "provides": [
         {
@@ -427,7 +480,8 @@
       "gpio": 23,
       "functions": [
         "GPIO",
-        "SD0_CLK"
+        "SD0_CLK",
+        "UART1_RX"
       ]
     },
     {

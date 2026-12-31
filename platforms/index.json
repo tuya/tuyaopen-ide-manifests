@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "platforms",
-  "publishedAt": "2026-11-13T06:20:09Z",
+  "publishedAt": "2026-12-31T04:42:37Z",
   "items": [
     {
       "id": "t5ai",
@@ -488,8 +488,8 @@
         "zh-CN": "杰理（JieLi）"
       },
       "summary": {
-        "en": "TuyaOpen Wi-Fi/BLE platforms for the JieLi WL82 and WL83 families.",
-        "zh-CN": "杰理 WL82 与 WL83 系列的 TuyaOpen Wi-Fi/BLE 平台。"
+        "en": "WL82 (AC791N) and WL83 (AC792N) support Wi-Fi, BLE, USB flashing, dual-bank OTA, GPIO edge wake and one-shot timer wake.",
+        "zh-CN": "WL82（AC791N）和 WL83（AC792N）支持 Wi-Fi、BLE、USB 烧录、双区 OTA、GPIO 边沿唤醒和单次定时唤醒。"
       },
       "detailUrl": "platforms/jieli/jieli.json",
       "sdks": [
