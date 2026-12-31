@@ -31,10 +31,11 @@ def test_profile_preserves_legacy_and_unique_resources(tmp_path):
     assert 'Unpacked dist/ size' in validator and 'target upload requirements NOT VERIFIED' in validator
     migrations = json.loads((out/'payload-migrations.json').read_text())
     mapped = {x['from'] for x in migrations}
+    assert (out/'skills/embedded/tuyaopen-embedded-env-setup/references/STANDALONE_WORKFLOW.md').is_file()
     legacy = json.loads(original)
     for item in legacy['items']:
         if item['id'] in profile.RETIRED:
-            assert all(str(f.relative_to(REPO)) in mapped for f in (REPO/item['source']['localPath']).rglob('*') if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc')
+            assert all(f.relative_to(REPO).as_posix() in mapped for f in (REPO/item['source']['localPath']).rglob('*') if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc')
     assert len(list((out/'skills').rglob('SKILL.md'))) == 21
     assert not list(out.rglob('*.pyc'))
     driver_index = (out/'skills/embedded/tuyaos-hardware-vibe-coding/peripheral-drivers/reference.md').read_text()

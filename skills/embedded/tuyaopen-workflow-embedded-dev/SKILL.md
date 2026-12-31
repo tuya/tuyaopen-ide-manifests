@@ -7,7 +7,7 @@ license: Apache-2.0
 compatibility: TuyaOpen environment activated (export.sh / export.ps1 / export.bat); Device connected via USB (MCU
   targets) or native Linux host
 metadata:
-  version: 2.3.3
+  version: 2.3.4
   owner: embedded-team
   deprecated: false
   min-cli-version: 0.1.0-beta.17
@@ -27,6 +27,14 @@ metadata:
 Flags aren't listed here — run `tuyaopen-cli schema get --group firmware --command
 flash` for the current set. Resolve `tuyaopen-cli` first per `tuyaopen-start` § 1
 (it is usually not on `PATH`).
+
+## Choose the execution target first
+
+For the Ubuntu/Linux host target stop the hardware sequence after a successful
+build. Verify the ELF and use a local run with appropriate permissions. For
+MCU targets confirm the physical port and device before flash or authorization.
+Record build, device write and serial observation separately. Older CLIs may
+leave the project lifecycle unchanged even when the build succeeds.
 
 ## Where this sits in the three-phase pipeline
 

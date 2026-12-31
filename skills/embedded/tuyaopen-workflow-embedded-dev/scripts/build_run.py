@@ -32,7 +32,7 @@ def _tos_py():
 def _resolve_tuyaopen():
     """Return an argv prefix that invokes the `tuyaopen-cli` CLI, or None if it
     cannot be resolved. Mirrors the resolve-once recipe in skill
-    `tuyaopen-start` § 1 (explicit override -> PATH -> the IDE-written
+    `tuyaopen-start` § 1 (explicit override -> PATH -> default release -> the IDE-written
     per-project wrapper found by walking up from the current directory),
     reimplemented in stdlib Python since that skill's shell-function version
     only works from a shell. Deliberately does not shell out to `node
@@ -43,13 +43,16 @@ def _resolve_tuyaopen():
     """
     cli_path = os.environ.get("TUYAOPEN_CLI_PATH")
     if cli_path and os.path.isfile(cli_path):
-        return ["node", cli_path]
+        return ["node", cli_path] if cli_path.endswith(".js") else [cli_path]
 
     on_path = shutil.which("tuyaopen-cli")
     if on_path:
         return [on_path]
 
     wrapper_name = "tuyaopen-cli.cmd" if os.name == "nt" else "tuyaopen-cli"
+    installed = os.path.expanduser(os.path.join("~", ".tuya-emb", "bin", wrapper_name))
+    if os.path.isfile(installed) and os.access(installed, os.X_OK):
+        return [installed]
     current = os.getcwd()
     while True:
         candidate = os.path.join(current, ".tuyaopen", "ide", "bin", wrapper_name)
@@ -104,7 +107,7 @@ def _run_build():
     # at the very end and nothing live, while the frames go straight to the
     # terminal as raw ndjson.
     proc = subprocess.Popen(
-        argv + ["firmware", "build", "--stream", "--project-root", project_root],
+        argv + ["firmware", "build", "--stream", "--project-root", project_root, "--timeout", "1800"],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,

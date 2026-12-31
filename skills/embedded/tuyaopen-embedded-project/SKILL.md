@@ -13,7 +13,7 @@ compatibility: 'tuyaopen CLI, either form — see skill `tuyaopen-start` § 1; T
   (tos.py new, config choice/menu/save); tos.py config set/get/list/diff: newer SDKs only — detect with `tos.py
   config -h`, never from a version number'
 metadata:
-  version: 1.3.2
+  version: 1.3.3
   owner: embedded-team
   deprecated: false
   min-cli-version: 0.1.0-beta.17
@@ -91,17 +91,18 @@ Seven subcommands over the `.tuyaopen/` layout described in skill
 | `bind-product` | Bind a Tuya product PID (writes `[product] pid`) | P2 |
 
 ```bash
+# Replace the placeholder with the absolute SDK directory. Use a new destination.
+tuyaopen-cli project create --name my-app --dir my-app --demo peripherals-led --board tuya-t5-e1 --sdk-root "/absolute/path/TuyaOpenSDK" --yes
+cd my-app
 tuyaopen-cli project info --json
-tuyaopen-cli project create --name my-app --demo peripherals-led --board tuya-t5-e1
-tuyaopen-cli project bind-product --pid <pid>
 ```
 
-`create` needs either `--extension-path` (IDE-injected media templates) or
-`--sdk-root` (SDK's own `tools/app_template/`); an SDK-subpath demo (most of
-them) additionally needs the SDK installed. Full flags: `tuyaopen-cli project
---help` / `tuyaopen-cli schema get --group project --command create` — don't
-memorize the flag list, it evolves under the CLI's own contract snapshot (see
-skill `tuyaopen-start` § 5).
+SDK demos require a populated SDK. Confirm the destination and selected board
+before executing. In 1.3.2 use the default final SDK directory name
+`TuyaOpenSDK` and pass its absolute path. A failed creation can leave files
+behind. Inspect them before retrying. For an approved product association
+use `tuyaopen-cli project bind-product --pid <pid> --yes` from the new project,
+then read back the PID. This is separate from publishing or binding a panel.
 
 This is the CLI-first equivalent of `tos.py new project` (see § *Creating a
 New Project* below for the interactive/manual path, still needed for TTY

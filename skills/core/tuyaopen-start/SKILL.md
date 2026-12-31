@@ -11,11 +11,9 @@ description: 'Foundation conventions shared by every other TuyaOpen skill: how t
   development board or BSP, code formatting, or simply "which skill do I need". Most skills are NOT installed; this
   skill''s routing table names all of them and `tuyaopen-cli skills read --id <id>` fetches any 冷启动触发：嵌入式,技能,项目,工程,引脚,屏幕,按键,串口,崩溃,板级,开发板,格式,clang-format,UUID,环境,上传,组件,图表,性能。'
 license: Apache-2.0
-compatibility: tuyaopen CLI, either form — bundled with the IDE (out/cli/cli.js inside the extension install) or
-  the standalone npm package (@tuya/tuyaopen-cli, `tuyaopen-cli` binary on PATH); Node.js (whatever version the
-  CLI you found reports via `diag doctor --json`)
+compatibility: TuyaOpen projects using the standalone global release or an IDE-managed CLI. MiniApp dependencies require Node.js 22+ and npm.
 metadata:
-  version: 2.0.3
+  version: 2.0.4
   owner: core-team
   deprecated: false
   min-cli-version: 0.1.0-beta.17
@@ -36,26 +34,19 @@ every other TuyaOpen skill should link here instead of restating them, and
 should say "not in scope, see skill `tuyaopen-start`" rather than naming
 sibling skills by name (see § *Routing table* for why).
 
+**Standalone TuyaOpen CLI** — use [installation and updates](references/CLI_AND_PROJECT_REFERENCE.md#standalone)
+for a missing CLI, version mismatch or a new workstation. For a shell-only product or
+panel task, follow [the standalone workflow](references/STANDALONE_WORKFLOW.md).
+In a managed IDE session use the Agent Tools offered by that host. Keep TuyaOS
+projects on their own IDE workflow.
+
 ## 0. Order of operations — install and read the skills BEFORE you act
 
-This is first because it is the single most expensive mistake made in beta
-round 1, by the tester's own account: *"读的时机偏晚"* — the catalogue was
-synced at the very start, and the skills were installed and read only **after**
-a wrong command recipe had already been handed to the user.
-
-Two concrete costs from that one run:
-
-- Devplat writes take `--dry-run` → `--confirm <token>` rather than `--yes`,
-  and `product solution-list` always returns empty — `custom-list` is the
-  real listing call. The wrong recipe — `solution-list` + `--yes` — had
-  already been sent when the reference stating this was finally read.
-- `tuyaopen-start` § 8 draws the project layout (`.tuyaopen/` +
-  `source/embedded/`). It was instead re-derived from a `firmware build` error
-  and rebuilt by hand.
-
-`iot-product-workflow` was installed and never opened. It is the
-end-to-end orchestrator; for anything shaped like "build me a device", read it
-**first** and let it route you.
+Check the active CLI and installed skills before using a command recipe.
+Read the appropriate workflow for the current project and execution environment.
+For device development in an IDE start with `iot-product-workflow`. In a
+standalone terminal follow the standalone workflow above. Query the active
+command schema for permissions and confirmation requirements.
 
 ```bash
 # 1. catalogue (once per machine)
@@ -78,7 +69,7 @@ tuyaopen-cli skills install --ids <ids> --yes
 
 | 你需要知道的 | 自己怎么查 | 查不到时问用户什么 |
 |---|---|---|
-| CLI 在哪、是哪一份 | § 1（`tuyaopen-cli` 通常**不在** `PATH` 上） | — |
+| CLI 在哪、是哪一份 | § 1（核对当前终端实际解析的入口和版本） | — |
 | 环境/SDK 是否就绪、SDK 根在哪 | `tuyaopen-cli diag doctor --json` → `sdk` 块；skill `tuyaopen-embedded-env-setup` | 没有 SDK 时**不要**擅自克隆 12 GB —— 先说要下什么、多大 |
 | 目录/技能目录状态 | 同上 → `manifests`、`agentSkills` 块（§ 0.1） | — |
 | 登录状态 | 同上 → `credential` 块；`tuyaopen-cli credential status` | 未登录 → §「需要人做的四件事」 |
@@ -196,6 +187,9 @@ way no document can be.
 
 | Intent | Command |
 |---|---|
+| Refresh the public catalogue | `tuyaopen-cli manifests sync --yes` |
+| Check account and local product context | `tuyaopen-cli credential status` · `tuyaopen-cli product info` |
+| Inspect DPs and panel | `tuyaopen-cli dp list` · `tuyaopen-cli miniapp template list` |
 | Every command's contract / one command's flags | `tuyaopen-cli schema list` · `schema get --group <g> --command <c>` |
 | **What comes back** — envelope fields, error categories + subtypes, exit codes | `tuyaopen-cli schema envelope` |
 | Environment/CLI-identity triage (one round trip) | `tuyaopen-cli diag doctor` |
@@ -205,8 +199,7 @@ way no document can be.
 | Install / uninstall a skill, or sync the local skill cache | `tuyaopen-cli skills install` (P2) · `skills uninstall` (P2) · `skills sync` |
 
 Flags aren't listed here — run `tuyaopen-cli schema get --group <g> --command <c>`
-for the current set. Resolve `tuyaopen-cli` first per § 1 above (it is usually
-not on `PATH`).
+for the current set. Resolve `tuyaopen-cli` first per § 1 above.
 
 > **No CLI?** None of `schema`/`skills`/`config`/`diag` have a `tos.py`
 > equivalent — skill discovery, IDE settings, and environment triage are new,

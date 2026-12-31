@@ -6,7 +6,7 @@
   "items": [
     {
       "id": "tuyaopen-start",
-      "version": "2.0.3",
+      "version": "2.0.4",
       "group": "core",
       "order": 0,
       "name": {
@@ -37,7 +37,12 @@
           "schema",
           "skills",
           "config",
-          "diag"
+          "diag",
+          "manifests",
+          "credential",
+          "product",
+          "dp",
+          "miniapp"
         ]
       },
       "defaultEnabled": true,
@@ -118,7 +123,7 @@
     },
     {
       "id": "tuyaopen-embedded-build",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "group": "embedded",
       "order": 1,
       "name": {
@@ -225,7 +230,7 @@
     },
     {
       "id": "tuyaopen-embedded-project",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "group": "embedded",
       "order": 6,
       "name": {
@@ -288,7 +293,7 @@
     },
     {
       "id": "tuyaopen-cloud",
-      "version": "1.8.4",
+      "version": "1.8.5",
       "group": "cloud",
       "order": 9,
       "name": {
@@ -349,7 +354,7 @@
     },
     {
       "id": "iot-product-workflow",
-      "version": "2.2.3",
+      "version": "2.2.4",
       "group": "cloud",
       "order": 10,
       "name": {
@@ -723,7 +728,7 @@
     },
     {
       "id": "tuyaopen-workflow-embedded-dev",
-      "version": "2.3.3",
+      "version": "2.3.4",
       "group": "embedded",
       "order": 23,
       "name": {
@@ -976,7 +981,7 @@
     },
     {
       "id": "tuyaopen-miniapp",
-      "version": "2.5.3",
+      "version": "2.5.4",
       "group": "miniapp",
       "order": 98,
       "name": {
@@ -1042,8 +1047,15 @@
     },
     {
       "id": "miniapp-development-workflow",
-      "version": "2.7.5",
+      "version": "2.7.6",
       "releaseNotes": [
+        {
+          "version": "2.7.6",
+          "changes": {
+            "en": ["Clarify when to use the IDE Broker or a standalone CLI. Report missing tools before changing platform settings."],
+            "zh-CN": ["区分 IDE 内操作和独立命令行的使用方式。工具缺失时，先提示缺少的能力，再处理平台配置。"]
+          }
+        },
         {
           "version": "2.7.5",
           "changes": {

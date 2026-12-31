@@ -249,7 +249,7 @@ def build(output):
                 # The release overlay supplies the schema-checked replacement.
                 if f.name != 'upload-checklist.md':
                     shutil.copy2(f, dest)
-                migration.append({'from':str(f.relative_to(REPO)), 'to':str(dest.relative_to(output))})
+                migration.append({'from':f.relative_to(REPO).as_posix(), 'to':dest.relative_to(output).as_posix()})
         if sid == 'tuyaopen-embedded-project':
             for name in ['CONFIG_CLI.md', 'TOS_COMMANDS.md']:
                 (target/'references'/name).unlink()
@@ -258,7 +258,8 @@ def build(output):
                 shutil.copy2(REPO/'skills/embedded/tuyaopen-embedded-project/references'/name, target/'references'/name)
         old_workflow = 'skills/embedded/tuyaopen-workflow-embedded-dev/'
         moves = {
-            'tuyaopen-embedded-env-setup': ['skills/core/tuyaopen-start/scripts/resolve_cli.py'],
+            'tuyaopen-embedded-env-setup': ['skills/core/tuyaopen-start/scripts/resolve_cli.py',
+                                             'skills/core/tuyaopen-start/references/STANDALONE_WORKFLOW.md'],
             'tuyaopen-embedded-build': [old_workflow+'scripts/build_run.py'],
             'tuyaopen-embedded-cli-debug': [old_workflow+'references/'+n for n in ['CLOUD_DP.md', 'ERROR_CODES.md']],
         }
@@ -266,7 +267,7 @@ def build(output):
             dest = target/Path(*Path(src).parts[3:])
             dest.parent.mkdir(exist_ok=True)
             shutil.copy2(REPO/src,dest)
-            migration.append({'from':src, 'to':str(dest.relative_to(output))})
+            migration.append({'from':src, 'to':dest.relative_to(output).as_posix()})
         if sid == 'tuyaos-hardware-vibe-coding':
             for f in target.glob('peripheral-drivers/**/SKILL.md'):
                 f.rename(f.with_name('reference.md'))
@@ -329,7 +330,7 @@ def build(output):
         for f in sorted((REPO/entry['source']['localPath']).rglob('*')):
             if not f.is_file() or '__pycache__' in f.parts or f.suffix == '.pyc':
                 continue
-            relative = str(f.relative_to(REPO))
+            relative = f.relative_to(REPO).as_posix()
             seen.add(relative)
             if relative in migrated:
                 continue

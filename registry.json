@@ -11,17 +11,17 @@
     },
     "boardsAndChips": {
       "url": "boards-and-chips/index.json",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "summary": "开发板与芯片(官方 + 生态)"
     },
     "demos": {
       "url": "demos/index.json",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "summary": "示例工程"
     },
     "skills": {
       "url": "skills/index.json",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "summary": "AI agent skills (Cursor, Claude Code, etc.)"
     }
   }
