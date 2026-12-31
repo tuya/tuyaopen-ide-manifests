@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "skills",
-  "publishedAt": "2026-12-25T07:02:00Z",
+  "publishedAt": "2026-12-31T07:45:00Z",
   "publishedBy": "tuya/tuyaopen-ide-manifests",
   "items": [
     {
@@ -1043,6 +1043,15 @@
     {
       "id": "miniapp-development-workflow",
       "version": "2.7.5",
+      "releaseNotes": [
+        {
+          "version": "2.7.5",
+          "changes": {
+            "en": ["Locate the panel in the active App and check project.tuya.json before editing.", "Ask which App to use when the active App is unclear."],
+            "zh-CN": ["根据当前应用定位面板目录，编辑前检查 project.tuya.json。", "无法确认目标应用时，先询问用户。"]
+          }
+        }
+      ],
       "group": "miniapp",
       "order": 99,
       "name": {

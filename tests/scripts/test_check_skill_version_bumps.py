@@ -29,6 +29,7 @@ def item(item_id="tuyaopen-embedded-build", version="1.0.0", local_path=None):
     return {
         "id": item_id,
         "version": version,
+        "releaseNotes": [{"version":version,"changes":{"en":["Fix"],"zh-CN":["修复"]}}],
         "surface": "embedded",
         "installPayload": "embedded/tuyaopen/build",
         "source": {"localPath": local_path or f"skills/embedded/tuyaopen/{item_id}"},
@@ -241,3 +242,9 @@ def test_real_index_items_all_carry_a_parseable_version():
         data = json.load(fh)
     for entry in data["items"]:
         assert checker.parse_version(entry.get("version")) is not None, entry.get("id")
+
+
+def test_bump_requires_notes_for_exact_target():
+    newer = item(version="1.0.1")
+    newer["releaseNotes"] = item()["releaseNotes"]
+    assert "releaseNotes" in checker.check(index(item()), index(newer), ["skills/index.json"])[0]
